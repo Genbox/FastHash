@@ -9,5 +9,8 @@ public sealed class PolymurHashParams
 
     /// <summary>Initializes parameters derived from <paramref name="seed" />.</summary>
     /// <param name="seed">The seed from which to derive the parameters.</param>
-    public PolymurHashParams(ulong seed) => Parameters = Polymur2Hash64.CreateParams(seed);
+    public PolymurHashParams(ulong seed)
+    {
+        Parameters = Polymur2Hash64.CreateParams(seed);
+    }
 }

@@ -2,7 +2,6 @@
 // Distributed under the Apache License 2.0; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-
 #if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
@@ -274,8 +273,7 @@ public static class HighwayHash64
     internal static bool IsAvx2Supported => Avx2.IsSupported;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static ulong HashAvx2(ReadOnlySpan<byte> data, ulong key0, ulong key1, ulong key2, ulong key3) =>
-        HashAvx2(ref MemoryMarshal.GetReference(data), data.Length, key0, key1, key2, key3);
+    internal static ulong HashAvx2(ReadOnlySpan<byte> data, ulong key0, ulong key1, ulong key2, ulong key3) => HashAvx2(ref MemoryMarshal.GetReference(data), data.Length, key0, key1, key2, key3);
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     internal static ulong HashAvx2(ref byte data, int size, ulong key0, ulong key1, ulong key2, ulong key3)
@@ -335,10 +333,12 @@ public static class HighwayHash64
         int remainderOffset = sizeMod32 & ~3;
         Vector128<byte> lower;
         Vector128<byte> upper;
+
         if ((sizeMod32 & 16) != 0)
         {
             lower = Unsafe.ReadUnaligned<Vector128<byte>>(ref bytes);
             upper = ReadPartial128(ref Unsafe.Add(ref bytes, 16), remainderOffset - 16);
+
             // The final four input bytes occupy the final four packet bytes.
             upper = upper.AsUInt32().WithElement(3, Read32(ref bytes, sizeMod32 - 4)).AsByte();
         }
@@ -347,6 +347,7 @@ public static class HighwayHash64
             lower = ReadPartial128(ref bytes, remainderOffset);
             uint last = 0;
             int sizeMod4 = sizeMod32 & 3;
+
             if (sizeMod4 != 0)
             {
                 last = Unsafe.Add(ref bytes, remainderOffset);
@@ -390,6 +391,7 @@ public static class HighwayHash64
     {
         Vector256<byte> mask = Vector256.Create((byte)0x03, 0x0C, 0x02, 0x05, 0x0E, 0x01, 0x0F, 0x00, 0x0B, 0x04, 0x0A, 0x0D, 0x09, 0x06, 0x08, 0x07,
             0x03, 0x0C, 0x02, 0x05, 0x0E, 0x01, 0x0F, 0x00, 0x0B, 0x04, 0x0A, 0x0D, 0x09, 0x06, 0x08, 0x07);
+
         return Avx2.Shuffle(v.AsByte(), mask).AsUInt64();
     }
 

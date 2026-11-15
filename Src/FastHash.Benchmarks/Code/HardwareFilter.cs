@@ -17,6 +17,7 @@ internal sealed class HardwareFilter : IFilter
         {
             if (method.StartsWith("ClHash", StringComparison.Ordinal))
                 return AlgorithmCatalog.IsSupported("ClHash64");
+
             if (method.StartsWith("PolyXor", StringComparison.Ordinal))
                 return AlgorithmCatalog.IsSupported("PolyXorHash128");
         }

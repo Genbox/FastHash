@@ -309,8 +309,7 @@ public static class ClHash64
         }
     }
 
-    internal static bool IsInvalidPolynomial(ulong low, ulong high) =>
-        low == 0 && ((high & 0x3fff_ffff_ffff_ffffUL) == 0 || high == 1);
+    internal static bool IsInvalidPolynomial(ulong low, ulong high) => low == 0 && ((high & 0x3fff_ffff_ffff_ffffUL) == 0 || high == 1);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static ulong XorShift128Plus(ref ulong part1, ref ulong part2)
@@ -374,6 +373,7 @@ public static class ClHash64
             108, 119, 90, 65,
             216, 195, 238, 245,
             180, 175, 130, 153);
+
         Vector128<byte> q3 = Ssse3.Shuffle(table, Sse2.ShiftRightLogical128BitLane(q2, sizeof(ulong)));
         Vector128<byte> q4 = Sse2.Xor(q2, value);
         return Sse2.Xor(q3, q4);
@@ -392,6 +392,6 @@ public static class ClHash64
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static Vector128<byte> ClMul(Vector128<byte> left, Vector128<byte> right, [ConstantExpected] byte control) => Pclmulqdq.CarrylessMultiply(left.AsInt64(), right.AsInt64(), control).AsByte();
+    internal static Vector128<byte> ClMul(Vector128<byte> left, Vector128<byte> right, [ConstantExpected]byte control) => Pclmulqdq.CarrylessMultiply(left.AsInt64(), right.AsInt64(), control).AsByte();
 }
 #endif

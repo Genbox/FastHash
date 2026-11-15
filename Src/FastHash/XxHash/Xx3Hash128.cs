@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using static Genbox.FastHash.XxHash.XxHashConstants;
 using static Genbox.FastHash.XxHash.Xx3Hash64;
 
-
 namespace Genbox.FastHash.XxHash;
 
 /// <summary>Computes 128-bit XXH3 hashes.</summary>
@@ -73,10 +72,13 @@ public static class Xx3Hash128
         int length = data.Length;
         if (length <= 16)
             return XXH3_len_0to16_128b(data, length, seed);
+
         if (length <= 128)
             return XXH3_len_17to128_128b(data, length, seed);
+
         if (length <= MIDSIZE_MAX)
             return XXH3_len_129to240_128b(data, length, seed);
+
         return XXH3_hashLong_128b_withSeed(data, length, seed);
     }
 
@@ -102,9 +104,15 @@ public static class Xx3Hash128
 
     private static UInt128Words XXH3_len_0to16_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
-        if (len > 8) return XXH3_len_9to16_128b(input, len, seed);
-        if (len >= 4) return XXH3_len_4to8_128b(input, len, seed);
-        if (len != 0) return XXH3_len_1to3_128b(input, len, seed);
+        if (len > 8)
+            return XXH3_len_9to16_128b(input, len, seed);
+
+        if (len >= 4)
+            return XXH3_len_4to8_128b(input, len, seed);
+
+        if (len != 0)
+            return XXH3_len_1to3_128b(input, len, seed);
+
         {
             ulong bitflipl = SECRET64_064 ^ SECRET64_072;
             ulong bitfliph = SECRET64_080 ^ SECRET64_088;
@@ -188,6 +196,7 @@ public static class Xx3Hash128
     private static UInt128Words XXH3_len_4to8_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         ref byte inputReference = ref MemoryMarshal.GetReference(input);
+
         // XXH_ASSERT(input != NULL);
         // XXH_ASSERT(4 <= len && len <= 8);
 
@@ -223,8 +232,10 @@ public static class Xx3Hash128
 
         if (len >= 160)
             XXH128_mix32B(ref low, ref high, input, 128, 144, SECRET64_003, SECRET64_011, SECRET64_019, SECRET64_027, seed);
+
         if (len >= 192)
             XXH128_mix32B(ref low, ref high, input, 160, 176, SECRET64_035, SECRET64_043, SECRET64_051, SECRET64_059, seed);
+
         if (len >= 224)
             XXH128_mix32B(ref low, ref high, input, 192, 208, SECRET64_067, SECRET64_075, SECRET64_083, SECRET64_091, seed);
 
@@ -243,5 +254,4 @@ public static class Xx3Hash128
         high += XXH3_mix16B(input, offset2, secret2, secret3, seed);
         high ^= Read64(ref inputReference, offset1) + Read64(ref inputReference, offset1 + 8);
     }
-
 }

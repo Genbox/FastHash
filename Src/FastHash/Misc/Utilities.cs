@@ -1,7 +1,6 @@
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-
 #if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
 #endif
@@ -124,7 +123,6 @@ internal static class Utilities
         }
     }
 
-
 #if NET8_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Vector128<byte> ReadPartial128(ref byte data, int length)
@@ -139,6 +137,7 @@ internal static class Utilities
             Unsafe.CopyBlockUnaligned(ref Unsafe.As<Vector128<byte>, byte>(ref result), ref data, (uint)length);
             return result;
         }
+
         if (length >= 8)
         {
             ulong low = Read64(ref data);
@@ -154,11 +153,13 @@ internal static class Utilities
         }
 
         uint value = 0;
+
         if (length != 0)
         {
             value = data;
             if (length >= 2)
                 value |= (uint)Unsafe.Add(ref data, 1) << 8;
+
             if (length == 3)
                 value |= (uint)Unsafe.Add(ref data, 2) << 16;
         }

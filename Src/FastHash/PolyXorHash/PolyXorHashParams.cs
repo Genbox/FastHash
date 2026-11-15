@@ -78,6 +78,7 @@ public sealed class PolyXorHashParams
     private void EncryptEntropy(Span<byte> entropy)
     {
         ref byte start = ref MemoryMarshal.GetReference(entropy);
+
         for (int i = 0; i < entropy.Length; i += 32)
         {
             Vector128<byte> a = Vector128.LoadUnsafe(ref Unsafe.Add(ref start, i));
@@ -116,6 +117,7 @@ public sealed class PolyXorHashParams
     {
         if (!_hasAesKey)
             throw new InvalidOperationException("MAC output requires parameters initialized with an AES key.");
+
         if (!X86Aes.IsSupported && !ArmAes.IsSupported)
             throw new PlatformNotSupportedException("Hardware AES is required for PolyXOR MAC output.");
 
@@ -160,8 +162,7 @@ public sealed class PolyXorHashParams
 
     private static Vector128<ulong> Load(ReadOnlySpan<byte> bytes) => Vector128.Create(Read64(ref MemoryMarshal.GetReference(bytes)), Read64(ref MemoryMarshal.GetReference(bytes), 8));
 
-    private static Vector128<ulong> Nonzero(Vector128<ulong> value) =>
-        value.GetElement(0) == 0 && value.GetElement(1) == 0 ? Vector128.Create(1UL, 0UL) : value;
+    private static Vector128<ulong> Nonzero(Vector128<ulong> value) => value.GetElement(0) == 0 && value.GetElement(1) == 0 ? Vector128.Create(1UL, 0UL) : value;
 
     private static Vector128<byte>[] ExpandKey(ReadOnlySpan<byte> key)
     {

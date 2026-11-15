@@ -15,15 +15,16 @@ internal static class Program
         IConfig config = ManualConfig.CreateMinimumViable()
                                      .AddFilter(new HardwareFilter())
                                      .AddJob(new Job(new RunMode
-                                     {
-                                         LaunchCount = 1,
-                                         WarmupCount = 3,
-                                         MinIterationCount = 10,
-                                         MaxIterationCount = 20
-                                     }, Job.Default)
-                                         // Keep the driver independent of cold-call/JIT timing.
-                                         .WithUnrollFactor(1)
-                                         .WithEvaluateOverhead(true))
+                                             {
+                                                 LaunchCount = 1,
+                                                 WarmupCount = 3,
+                                                 MinIterationCount = 10,
+                                                 MaxIterationCount = 20
+                                             }, Job.Default)
+
+                                             // Keep the driver independent of cold-call/JIT timing.
+                                             .WithUnrollFactor(1)
+                                             .WithEvaluateOverhead(true))
                                      .AddAnalyser(EnvironmentAnalyser.Default,
                                          MinIterationTimeAnalyser.Default,
                                          RuntimeErrorAnalyser.Default,

@@ -71,7 +71,6 @@ public class FarshHashTests
 
             Assert.Equal(expected, value);
             Assert.Equal(FarshHash32.ComputeHash(data), unchecked((uint)value));
-
         }
     }
 

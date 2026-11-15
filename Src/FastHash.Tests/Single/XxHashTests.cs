@@ -40,7 +40,6 @@ public class XxHashTests
         {
             (int len, uint seed, uint result) = _testVectors32[i];
             Assert.Equal(result, XxHash32.ComputeHash(_sanityBuffer.AsSpan(0, len), seed));
-
         }
     }
 
@@ -51,7 +50,6 @@ public class XxHashTests
         {
             (int len, uint seed, ulong result) = _testVectors64[i];
             Assert.Equal(XxHash64.ComputeHash(_sanityBuffer.AsSpan(0, len), seed), result);
-
         }
     }
 }

@@ -80,7 +80,6 @@ public class Xx3HashTests
         {
             (int len, ulong seed, ulong result) = _testVectors64[i];
             Assert.Equal(result, Xx3Hash64.ComputeHash(_sanityBuffer.AsSpan(0, len), seed));
-
         }
     }
 
@@ -93,7 +92,6 @@ public class Xx3HashTests
 
             UInt128 res = Xx3Hash128.ComputeHash(_sanityBuffer.AsSpan(0, len), seed);
             Assert.Equal(expected, res);
-
         }
     }
 

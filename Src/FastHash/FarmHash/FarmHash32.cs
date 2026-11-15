@@ -45,8 +45,12 @@ public static class FarmHash32
 
         if (len <= 24)
         {
-            if (len >= 13) return Hash32Len13to24(data, len, seed * C1);
-            if (len >= 5) return Hash32Len5to12(data, len, seed);
+            if (len >= 13)
+                return Hash32Len13to24(data, len, seed * C1);
+
+            if (len >= 5)
+                return Hash32Len5to12(data, len, seed);
+
             return Hash32Len0to4(data, len, seed);
         }
 
@@ -102,6 +106,7 @@ public static class FarmHash32
             f = RotateRight(f, 19);
             f = (f * 5) + 0xe6546b64;
         }
+
         uint iters = (len - 1) / 20;
         uint offset = 0;
 

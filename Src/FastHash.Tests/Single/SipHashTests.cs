@@ -92,5 +92,4 @@ public class SipHashTests
             Assert.Equal(expected, result);
         }
     }
-
 }

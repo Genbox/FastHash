@@ -320,9 +320,7 @@ public class CityHashTests
         int i = 0;
 
         for (; i < TestSize - 1; i++)
-        {
             Assert.Equal(_testData[i][15], CityHash32.ComputeHash(_data.AsSpan(i * i, i)));
-        }
 
         Assert.Equal(_testData[i][15], CityHash32.ComputeHash(_data));
     }
@@ -348,6 +346,7 @@ public class CityHashTests
     public void CityHash128Test()
     {
         int i = 0;
+
         for (; i < TestSize - 1; i++)
         {
             ReadOnlySpan<byte> data = _data.AsSpan(i * i, i);
@@ -365,6 +364,7 @@ public class CityHashTests
         Assert.SkipWhen(!CityHashCrc128.IsSupported, "Required CPU intrinsics are unavailable.");
 
         int i = 0;
+
         for (; i < TestSize - 1; i++)
         {
             ReadOnlySpan<byte> data = _data.AsSpan(i * i, i);

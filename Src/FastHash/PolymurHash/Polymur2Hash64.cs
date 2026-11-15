@@ -126,6 +126,7 @@ public static class Polymur2Hash64
     private static ulong polymur_load_le_u64_0_8(ReadOnlySpan<byte> buf, int len, int offset = 0)
     {
         ref byte bufReference = ref MemoryMarshal.GetReference(buf);
+
         if (len < 4)
         {
             if (len == 0)
@@ -174,10 +175,17 @@ public static class Polymur2Hash64
             // Choose a random exponent coprime to 2^61 - 2. ~35.3% success rate.
             k_seed += POLYMUR_ARBITRARY2;
             ulong e = (k_seed >> 3) | 1; // e < 2^61, odd.
-            if (e % 3 == 0) continue;
-            if (e % 5 == 0 || e % 7 == 0) continue;
-            if (e % 11 == 0 || e % 13 == 0 || e % 31 == 0) continue;
-            if (e % 41 == 0 || e % 61 == 0 || e % 151 == 0 || e % 331 == 0 || e % 1321 == 0) continue;
+            if (e % 3 == 0)
+                continue;
+
+            if (e % 5 == 0 || e % 7 == 0)
+                continue;
+
+            if (e % 11 == 0 || e % 13 == 0 || e % 31 == 0)
+                continue;
+
+            if (e % 41 == 0 || e % 61 == 0 || e % 151 == 0 || e % 331 == 0 || e % 1321 == 0)
+                continue;
 
             // Compute k = 37^e mod 2^61 - 1. Since e is coprime with the order of
             // the multiplicative group mod 2^61 - 1 and 37 is a generator, this
@@ -186,8 +194,11 @@ public static class Polymur2Hash64
 
             for (int i = 0; e != 0; i += 2, e >>= 2)
             {
-                if ((e & 1) != 0) ka = polymur_extrared611(polymur_red611(polymur_mul128(ka, _powers[i])));
-                if ((e & 2) != 0) kb = polymur_extrared611(polymur_red611(polymur_mul128(kb, _powers[i + 1])));
+                if ((e & 1) != 0)
+                    ka = polymur_extrared611(polymur_red611(polymur_mul128(ka, _powers[i])));
+
+                if ((e & 2) != 0)
+                    kb = polymur_extrared611(polymur_red611(polymur_mul128(kb, _powers[i + 1])));
             }
 
             ulong k = polymur_extrared611(polymur_red611(polymur_mul128(ka, kb)));
@@ -288,7 +299,6 @@ public static class Polymur2Hash64
         ulong h = polymur_hash_poly611(buf, len, in p, tweak);
         return polymur_mix(h) + p.s;
     }
-
 
     [StructLayout(LayoutKind.Auto)]
     internal readonly struct Parameters

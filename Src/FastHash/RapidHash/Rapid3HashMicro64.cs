@@ -48,6 +48,7 @@ public static class Rapid3HashMicro64
                 ulong see4 = seed;
 
                 ref byte current = ref dataReference;
+
                 while (i > 80)
                 {
                     seed = RapidMix(Read64(ref current) ^ secret0, Read64(ref current, 8) ^ seed);

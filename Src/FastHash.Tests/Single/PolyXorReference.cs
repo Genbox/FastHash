@@ -9,8 +9,7 @@ namespace Genbox.FastHash.Tests.Single;
 
 internal static class PolyXorReference
 {
-    internal static UInt128 Load(ReadOnlySpan<byte> data) =>
-        ((UInt128)BinaryPrimitives.ReadUInt64LittleEndian(data[8..]) << 64) | BinaryPrimitives.ReadUInt64LittleEndian(data);
+    internal static UInt128 Load(ReadOnlySpan<byte> data) => ((UInt128)BinaryPrimitives.ReadUInt64LittleEndian(data[8..]) << 64) | BinaryPrimitives.ReadUInt64LittleEndian(data);
 
     private static UInt128 Clmul(ulong x, ulong y)
     {

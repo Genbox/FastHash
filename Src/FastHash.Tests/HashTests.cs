@@ -44,5 +44,4 @@ public class HashTests
         Assert.SkipWhen(!algorithm.IsSupported, $"{name} is unavailable on this CPU.");
         Assert.Equal(algorithm.Expected!.Value, algorithm.Hash!(_data));
     }
-
 }

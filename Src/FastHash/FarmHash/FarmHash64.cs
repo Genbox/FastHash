@@ -66,6 +66,7 @@ public static class FarmHash64
     private static ulong HashLen0to16(ReadOnlySpan<byte> data, uint length)
     {
         ref byte dataReference = ref MemoryMarshal.GetReference(data);
+
         if (length >= 8)
         {
             ulong mul = K2 + (length * 2);

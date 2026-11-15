@@ -58,10 +58,13 @@ public static class Xx3Hash64
         int length = data.Length;
         if (length <= 16)
             return XXH3_len_0to16_64b(data, (uint)length, seed);
+
         if (length <= 128)
             return XXH3_len_17to128_64b(data, length, seed);
+
         if (length <= MIDSIZE_MAX)
             return XXH3_len_129to240_64b(data, length, seed);
+
         return XXH3_hashLong_64b_withSeed(data, length, seed);
     }
 
@@ -91,7 +94,7 @@ public static class Xx3Hash64
         /* this mix is inspired by Pelle Evensen's rrmxmx */
         h64 ^= RotateLeft(h64, 49) ^ RotateLeft(h64, 24);
         h64 *= 0x9FB21C651E98DF25UL;
-        h64 ^= (h64 >> 35) + (ulong)len;
+        h64 ^= (h64 >> 35) + len;
         h64 *= 0x9FB21C651E98DF25UL;
         return XXH_xorshift64(h64, 28);
     }
@@ -182,8 +185,10 @@ public static class Xx3Hash64
 
         if (len > 8)
             return XXH3_len_9to16_64b(ref data, len, seed);
+
         if (len >= 4)
             return XXH3_len_4to8_64b(ref data, len, seed);
+
         if (len > 0)
             return XXH3_len_1to3_64b(ref data, len, seed);
 
@@ -199,9 +204,10 @@ public static class Xx3Hash64
         ulong bitflip2 = (SECRET64_040 ^ SECRET64_048) - seed;
         ulong input_lo = Read64(ref input) ^ bitflip1;
         ulong input_hi = Read64(ref Unsafe.Add(ref input, (IntPtr)(len - 8))) ^ bitflip2;
-        ulong acc = (ulong)len
+        ulong acc = len
                     + ByteSwap(input_lo) + input_hi
                     + XXH3_mul128_fold64(input_lo, input_hi);
+
         return XXH3_avalanche(acc);
     }
 
@@ -230,7 +236,7 @@ public static class Xx3Hash64
         byte c1 = input;
         byte c2 = Unsafe.Add(ref input, (IntPtr)(len >> 1));
         byte c3 = Unsafe.Add(ref input, (IntPtr)(len - 1));
-        uint combined = ((uint)c1 << 16) | ((uint)c2 << 24) | (uint)c3 | (len << 8);
+        uint combined = ((uint)c1 << 16) | ((uint)c2 << 24) | c3 | (len << 8);
         ulong bitflip = (SECRET32_000 ^ SECRET32_004) + seed;
         ulong keyed = combined ^ bitflip;
         return YC_xmxmx_XXH_64(keyed);
@@ -274,6 +280,7 @@ public static class Xx3Hash64
             XXH3_hashLong_internal_loop_avx2(acc, input, len, secret, secretSize);
             return;
         }
+
         if (Sse2.IsSupported)
         {
             XXH3_hashLong_internal_loop_sse2(acc, input, len, secret, secretSize);

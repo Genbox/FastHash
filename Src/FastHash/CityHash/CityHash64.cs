@@ -49,6 +49,7 @@ public static class CityHash64
         {
             if (len <= 16)
                 return HashLen0to16(s, len);
+
             return HashLen17to32(s, len);
         }
 
@@ -67,6 +68,7 @@ public static class CityHash64
         {
             if (len <= 16)
                 return HashLen0to16(s, len);
+
             return HashLen17to32(s, len);
         }
 
@@ -144,6 +146,7 @@ public static class CityHash64
     internal static ulong HashLen0to16(ReadOnlySpan<byte> s, uint len)
     {
         ref byte sReference = ref MemoryMarshal.GetReference(s);
+
         if (len >= 8)
         {
             ulong mul = K2 + (len * 2);

@@ -44,6 +44,7 @@ public static class Rapid3HashNano64
                 ulong see2 = seed;
 
                 ref byte current = ref dataReference;
+
                 while (i > 48)
                 {
                     seed = RapidMix(Read64(ref current) ^ secret0, Read64(ref current, 8) ^ seed);

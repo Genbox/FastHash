@@ -119,6 +119,7 @@ internal static class Gx2HashShared
         Vector128<byte> lane2 = hashVector;
 
         ref byte current = ref Unsafe.Add(ref start, offset);
+
         while (offset < end)
         {
             Vector128<byte> v0 = Unsafe.ReadUnaligned<Vector128<byte>>(ref current);
@@ -197,7 +198,5 @@ internal static class Gx2HashShared
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static Vector128<byte> Key2() => Vector128.Create(0xD0012E32, 0x689D2B7D, 0x5544B1B7, 0xC78B122B).AsByte();
-
-
 }
 #endif

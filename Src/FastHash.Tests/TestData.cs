@@ -10,6 +10,7 @@ internal static class TestData
         byte[] data = new byte[length];
         for (int i = 0; i < data.Length; i++)
             data[i] = unchecked((byte)((i * 7) + 3));
+
         return data;
     }
 

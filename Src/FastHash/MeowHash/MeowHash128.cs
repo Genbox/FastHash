@@ -114,6 +114,7 @@ public static class MeowHash128
         ref byte residual = ref Unsafe.Add(ref MemoryMarshal.GetReference(source), len - residualLength);
         Vector128<byte> xmm9;
         Vector128<byte> xmm11;
+
         if (residualLength >= 16)
         {
             xmm9 = Unsafe.ReadUnaligned<Vector128<byte>>(ref residual);
@@ -142,22 +143,34 @@ public static class MeowHash128
 
         int laneCount = (len >> 5) & 0x7;
 
-        if (laneCount == 0) return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+        if (laneCount == 0)
+            return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+
         MEOW_MIX(ref xmm2, ref xmm6, ref xmm0, ref xmm3, ref xmm4, ref current, 0x00);
         --laneCount;
-        if (laneCount == 0) return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+        if (laneCount == 0)
+            return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+
         MEOW_MIX(ref xmm3, ref xmm7, ref xmm1, ref xmm4, ref xmm5, ref current, 0x20);
         --laneCount;
-        if (laneCount == 0) return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+        if (laneCount == 0)
+            return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+
         MEOW_MIX(ref xmm4, ref xmm0, ref xmm2, ref xmm5, ref xmm6, ref current, 0x40);
         --laneCount;
-        if (laneCount == 0) return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+        if (laneCount == 0)
+            return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+
         MEOW_MIX(ref xmm5, ref xmm1, ref xmm3, ref xmm6, ref xmm7, ref current, 0x60);
         --laneCount;
-        if (laneCount == 0) return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+        if (laneCount == 0)
+            return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+
         MEOW_MIX(ref xmm6, ref xmm2, ref xmm4, ref xmm7, ref xmm0, ref current, 0x80);
         --laneCount;
-        if (laneCount == 0) return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+        if (laneCount == 0)
+            return MixDown(xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7);
+
         MEOW_MIX(ref xmm7, ref xmm3, ref xmm5, ref xmm0, ref xmm1, ref current, 0xa0);
         --laneCount;
         if (laneCount != 0)
@@ -210,8 +223,6 @@ public static class MeowHash128
         Unsafe.ReadUnaligned<Vector128<byte>>(ref Unsafe.Add(ref data, offset)),
         Unsafe.ReadUnaligned<Vector128<byte>>(ref Unsafe.Add(ref data, offset + 1)),
         Unsafe.ReadUnaligned<Vector128<byte>>(ref Unsafe.Add(ref data, offset + 16)));
-
-
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void MEOW_SHUFFLE(ref Vector128<byte> r1, ref Vector128<byte> r2, Vector128<byte> r3, ref Vector128<byte> r4, ref Vector128<byte> r5, Vector128<byte> r6)

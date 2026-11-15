@@ -5,7 +5,6 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
-
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.Intrinsics.Arm;
@@ -42,8 +41,7 @@ public static class PolyXorHash128
     /// <remarks>Expands the key on each call. Reuse <see cref="PolyXorHashParams" /> when hashing multiple messages.</remarks>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     /// <exception cref="System.Security.Cryptography.CryptographicException">AES key expansion failed.</exception>
-    public static UInt128 ComputeHash(ReadOnlySpan<byte> data, UInt128 key, ulong tweak = 0) =>
-        ComputeHash(data, new PolyXorHashParams(key), tweak);
+    public static UInt128 ComputeHash(ReadOnlySpan<byte> data, UInt128 key, ulong tweak = 0) => ComputeHash(data, new PolyXorHashParams(key), tweak);
 
     /// <summary>Computes an avalanched hash using reusable parameters.</summary>
     /// <param name="data">The bytes to hash.</param>
@@ -52,8 +50,7 @@ public static class PolyXorHash128
     /// <returns>The 128-bit hash.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="parameters" /> is <see langword="null" />.</exception>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
-    public static UInt128 ComputeHash(ReadOnlySpan<byte> data, PolyXorHashParams parameters, ulong tweak = 0) =>
-        PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(ComputeRaw(data, parameters), parameters, tweak));
+    public static UInt128 ComputeHash(ReadOnlySpan<byte> data, PolyXorHashParams parameters, ulong tweak = 0) => PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(ComputeRaw(data, parameters), parameters, tweak));
 
     /// <summary>Computes the raw universal hash without avalanching or blinding.</summary>
     /// <param name="data">The bytes to hash.</param>
@@ -61,8 +58,7 @@ public static class PolyXorHash128
     /// <returns>The raw 128-bit hash.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="parameters" /> is <see langword="null" />.</exception>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
-    public static UInt128 ComputeHashRaw(ReadOnlySpan<byte> data, PolyXorHashParams parameters) =>
-        PolyXorHash128.ToUInt128(ComputeRaw(data, parameters));
+    public static UInt128 ComputeHashRaw(ReadOnlySpan<byte> data, PolyXorHashParams parameters) => PolyXorHash128.ToUInt128(ComputeRaw(data, parameters));
 
     /// <summary>Computes the raw universal hash using parameters derived from a key.</summary>
     /// <param name="data">The bytes to hash.</param>
@@ -136,12 +132,15 @@ public static class PolyXorHash128
         PolyXorHash128.RequireSupported();
         if (data.Length <= sizeof(ulong))
             return PolyXorHash128.HashShortRaw(data, parameters);
+
         Vector128<ulong> accum = parameters.PolyZ;
         int whole = data.Length & ~4095;
         if (whole != 0)
             PolyXorHash128.HashBlocks(data[..whole], parameters, ref accum);
+
         if (whole != data.Length)
             PolyXorHash128.HashTail(data[whole..], parameters, ref accum);
+
         return PolyXorHash128.Multiply(accum ^ parameters.PolyU, Vector128.Create((ulong)data.Length, 0UL) ^ parameters.PolyY);
     }
 
@@ -180,13 +179,13 @@ public static class PolyXorHash128
         Vector128<ulong> e1 = r2 ^ r3 ^ r6 ^ r7;
         CombineHashes(PairProduct(r0, r6), PairProduct(r1, r7), PairProduct(r4, r2),
             PairProduct(r5, r3), PairProduct(e0, e1), out h0, out h1);
+
         h1 ^= parameters.PolyY;
         multipliers = Vector128.Create(r6.GetElement(0), e1.GetElement(0));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static Vector128<ulong> HashIndexRaw(ulong input, PolyXorHashParams parameters) =>
-        Multiply(AbsorbShort(input, parameters.PolyZ, parameters) ^ parameters.PolyU, Vector128.Create(8UL, 0UL) ^ parameters.PolyY);
+    internal static Vector128<ulong> HashIndexRaw(ulong input, PolyXorHashParams parameters) => Multiply(AbsorbShort(input, parameters.PolyZ, parameters) ^ parameters.PolyU, Vector128.Create(8UL, 0UL) ^ parameters.PolyY);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Vector128<ulong> HashShortRaw(ReadOnlySpan<byte> data, PolyXorHashParams parameters)
@@ -223,6 +222,7 @@ public static class PolyXorHash128
             ulong value = Utilities.Read16(data, 0);
             if (length == 3)
                 value |= (ulong)Unsafe.Add(ref dataReference, 2) << 16;
+
             return value;
         }
 
@@ -252,8 +252,7 @@ public static class PolyXorHash128
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static Vector128<ulong> Multiply(Vector128<ulong> a, Vector128<ulong> b) =>
-        Pclmulqdq.IsSupported ? MultiplyX86(a, b) : MultiplyArm(a, b);
+    internal static Vector128<ulong> Multiply(Vector128<ulong> a, Vector128<ulong> b) => Pclmulqdq.IsSupported ? MultiplyX86(a, b) : MultiplyArm(a, b);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Vector128<ulong> MultiplyX86(Vector128<ulong> a, Vector128<ulong> b)
@@ -329,6 +328,7 @@ public static class PolyXorHash128
             // as a short standalone message, so the C# shortcut applies here too.
             if (!data.IsEmpty)
                 accum = AbsorbShort(ReadShort(data), accum, parameters);
+
             return;
         }
 
@@ -395,6 +395,7 @@ public static class PolyXorHash128
     {
         if (Pclmulqdq.IsSupported)
             return Pclmulqdq.CarrylessMultiply(a, b, 0x00) ^ Pclmulqdq.CarrylessMultiply(a, b, 0x11);
+
         return ArmAes.PolynomialMultiplyWideningLower(a.GetLower(), b.GetLower()) ^ ArmAes.PolynomialMultiplyWideningUpper(a, b);
     }
 
@@ -414,6 +415,7 @@ public static class PolyXorHash128
         Vector128<ulong> swapped = Pclmulqdq.IsSupported
             ? Sse2.Shuffle(hcd.AsUInt32(), 0xb1).AsUInt64()
             : AdvSimd.ReverseElement32(hcd);
+
         Vector128<ulong> whcd = swapped ^ (hcd & Vector128.Create(0xffffffff00000000UL));
         h0 = ha ^ hb ^ hcd;
         h1 = hb ^ hd ^ he ^ whcd;
@@ -538,8 +540,7 @@ public static class PolyXorHash128
         private static Vector512<ulong> Load512(ref byte data, nuint offset) => Vector512.LoadUnsafe(ref data, offset).AsUInt64();
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private static Vector256<ulong> Product256(Vector256<ulong> a, Vector256<ulong> b) =>
-            Pclmulqdq.V256.CarrylessMultiply(a, b, 0x00) ^ Pclmulqdq.V256.CarrylessMultiply(a, b, 0x11);
+        private static Vector256<ulong> Product256(Vector256<ulong> a, Vector256<ulong> b) => Pclmulqdq.V256.CarrylessMultiply(a, b, 0x00) ^ Pclmulqdq.V256.CarrylessMultiply(a, b, 0x11);
     }
 #endif
 }

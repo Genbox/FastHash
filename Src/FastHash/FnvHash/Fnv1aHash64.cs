@@ -39,6 +39,7 @@ public static class Fnv1aHash64
             return Hash0To3(ref dataReference, remaining);
 
         ulong hash = FNV1_64_INIT;
+
         do
         {
             hash = (hash ^ dataReference) * FNV_64_PRIME;
@@ -70,6 +71,7 @@ public static class Fnv1aHash64
             return FNV1_64_INIT;
 
         ulong hash = (FNV1_64_INIT ^ data) * FNV_64_PRIME;
+
         if (length > 1)
         {
             hash = (hash ^ Unsafe.Add(ref data, 1)) * FNV_64_PRIME;

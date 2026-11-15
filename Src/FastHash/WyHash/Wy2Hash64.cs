@@ -100,7 +100,7 @@ public static class Wy2Hash64
 
                 do
                 {
-                    seed = Wymix(Read64(ref current, 0) ^ secret1, Read64(ref current, 8) ^ seed);
+                    seed = Wymix(Read64(ref current) ^ secret1, Read64(ref current, 8) ^ seed);
                     see1 = Wymix(Read64(ref current, 16) ^ secret2, Read64(ref current, 24) ^ see1);
                     see2 = Wymix(Read64(ref current, 32) ^ secret3, Read64(ref current, 40) ^ see2);
                     current = ref Unsafe.Add(ref current, 48);
@@ -112,7 +112,7 @@ public static class Wy2Hash64
 
             while (i > 16)
             {
-                seed = Wymix(Read64(ref current, 0) ^ secret1, Read64(ref current, 8) ^ seed);
+                seed = Wymix(Read64(ref current) ^ secret1, Read64(ref current, 8) ^ seed);
                 i -= 16;
                 current = ref Unsafe.Add(ref current, 16);
             }

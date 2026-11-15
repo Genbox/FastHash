@@ -38,6 +38,7 @@ public static class Djb2AltHash64
 
         ulong hash = InitHash;
         int i = 0;
+
         do
         {
             hash = ((hash << 5) + hash) ^ Unsafe.Add(ref dataReference, i);

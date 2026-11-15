@@ -134,6 +134,7 @@ public static class MarvinHash64
 
         // Read the last 4 bytes of the buffer.
         uint partialResult;
+
         if ((count & 3) == 0)
         {
             partialResult = BitConverter.IsLittleEndian ? 0x80u : 0x8000_0000u;

@@ -76,6 +76,7 @@ public static class XxHash32
             h32 = MixWord(h32, Read32(ref dataReference, offset));
             h32 = MixWord(h32, Read32(ref dataReference, offset + 4));
             offset += 8;
+
             if (len >= 12)
             {
                 h32 = MixWord(h32, Read32(ref dataReference, offset));
@@ -87,11 +88,13 @@ public static class XxHash32
             h32 = MixWord(h32, Read32(ref dataReference, offset));
             offset += 4;
         }
+
         len &= 3;
 
         if (len > 0)
         {
             h32 = MixByte(h32, ReadByteUnchecked(data, offset));
+
             if (len > 1)
             {
                 h32 = MixByte(h32, ReadByteUnchecked(data, offset + 1));

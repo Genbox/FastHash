@@ -64,7 +64,6 @@ public class ClHashTests
 
             Assert.Equal(vector.Expected, ClHash64.ComputeHash(data, vector.Seed1, vector.Seed2));
             Assert.Equal(vector.Expected, ClHash64.ComputeHash(data, key));
-
         }
     }
 

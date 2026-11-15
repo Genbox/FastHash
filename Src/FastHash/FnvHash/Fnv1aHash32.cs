@@ -34,6 +34,7 @@ public static class Fnv1aHash32
             return Hash0To3(ref dataReference, remaining);
 
         uint hash = FNV1_32_INIT;
+
         do
         {
             hash = (hash ^ dataReference) * FNV_32_PRIME;
@@ -65,6 +66,7 @@ public static class Fnv1aHash32
             return FNV1_32_INIT;
 
         uint hash = (FNV1_32_INIT ^ data) * FNV_32_PRIME;
+
         if (length > 1)
         {
             hash = (hash ^ Unsafe.Add(ref data, 1)) * FNV_32_PRIME;

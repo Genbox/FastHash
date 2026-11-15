@@ -41,6 +41,7 @@ public sealed class PolyXorHasher
             Count += (ulong)absorb;
             if (buffered + absorb < 4096)
                 return;
+
             PolyXorHash128.HashBlocks(_sponge, _parameters, ref _accum);
             data = data[absorb..];
         }
@@ -65,8 +66,7 @@ public sealed class PolyXorHasher
     /// <summary>Returns an avalanched hash without consuming the state.</summary>
     /// <param name="tweak">An optional 64-bit avalanche tweak.</param>
     /// <returns>The avalanched 128-bit hash.</returns>
-    public UInt128 FinalizeAvalanche(ulong tweak = 0) =>
-        PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(Raw(), _parameters, tweak));
+    public UInt128 FinalizeAvalanche(ulong tweak = 0) => PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(Raw(), _parameters, tweak));
 
     /// <summary>Returns a MAC without consuming the state.</summary>
     /// <param name="nonce">The nonce; the top two bits are ignored.</param>

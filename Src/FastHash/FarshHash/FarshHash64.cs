@@ -78,8 +78,10 @@ public static class FarshHash64
         highSum = 0;
 
         ref byte current = ref Unsafe.Add(ref MemoryMarshal.GetReference(data), offset);
+
         // A stripe consumes 256 key words; the second hash uses four extra words.
         ref uint keys = ref MemoryMarshal.GetReference(FARSH_KEYS.AsSpan());
+
         for (int i = 0; i < STRIPE_ELEMENTS; i += 2)
         {
             uint val1 = Read32(ref current);
@@ -104,8 +106,10 @@ public static class FarshHash64
         if (chunks > 0)
         {
             ref byte current = ref Unsafe.Add(ref dataReference, offset);
+
             // A partial block uses at most 256 key words; the second hash uses four extra words.
             ref uint keys = ref MemoryMarshal.GetReference(FARSH_KEYS.AsSpan());
+
             do
             {
                 uint val1 = Read32(ref current);

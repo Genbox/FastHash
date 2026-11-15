@@ -21,6 +21,7 @@ public class PolyXorHashTests
         byte[] entropy = new byte[PolyXorHashParams.EntropyNeeded];
         for (int i = 0; i < entropy.Length; i++)
             entropy[i] = unchecked((byte)((i * 7) + 3));
+
         PolyXorHashParams parameters = PolyXorHashParams.FromEntropy(entropy);
         (byte[] Message, string Raw, string Avalanche, string Tweaked)[] cases =
         [
@@ -45,7 +46,6 @@ public class PolyXorHashTests
             Assert.Equal(Parse(c.Tweaked), hasher.FinalizeAvalanche(Tweak));
             Assert.Equal(Parse(c.Raw), PolyXorHash128.ComputeHashRaw(c.Message, parameters));
             Assert.Equal(Parse(c.Avalanche), PolyXorHash128.ComputeHash(c.Message, parameters));
-
         }
     }
 
@@ -67,6 +67,7 @@ public class PolyXorHashTests
             Assert.Equal(Parse(c.Mac), ReferenceMac(raw, Key, new UInt128(0, 42)));
             if (!PolyXorHash128.IsSupported)
                 continue;
+
             PolyXorHasher hasher = parameters.CreateHasher();
             hasher.Update(c.Message);
             Assert.Equal(Parse(c.Raw), hasher.FinalizeRaw());
@@ -119,9 +120,11 @@ public class PolyXorHashTests
             PolyXorHashParams.FromEntropy(PolyXorReference.RandomBytes(PolyXorHashParams.EntropyNeeded, 7)),
             PolyXorHashParams.FromEntropy(new byte[PolyXorHashParams.EntropyNeeded])
         ];
+
         List<ulong> inputs = [0, ulong.MaxValue, 0x5555555555555555, 0xaaaaaaaaaaaaaaaa, 0x0123456789abcdef, 0xfedcba9876543210];
         for (int bit = 0; bit < 64; bit++)
             inputs.Add(1UL << bit);
+
         byte[] random = PolyXorReference.RandomBytes(64 * 8, 5);
         for (int i = 0; i < 64; i++)
             inputs.Add(BinaryPrimitives.ReadUInt64LittleEndian(random.AsSpan(i * 8)));
@@ -196,6 +199,7 @@ public class PolyXorHashTests
             PolyXorHashParams.FromEntropy(PolyXorReference.RandomBytes(PolyXorHashParams.EntropyNeeded, 11)),
             PolyXorHashParams.FromEntropy(new byte[PolyXorHashParams.EntropyNeeded])
         ];
+
         List<byte[]> messages = [new byte[length], Enumerable.Repeat((byte)0xff, length).ToArray(), PolyXorReference.RandomBytes(length, 5)];
 
         for (int bit = 0; bit < length * 8; bit++)
@@ -227,7 +231,6 @@ public class PolyXorHashTests
                     Assert.Equal(expectedRaw, PolyXorHash128.ComputeHashRaw(data, p));
                     Assert.Equal(expected, PolyXorHash128.ComputeHash(data, p));
                     Assert.Equal(tweaked, PolyXorHash128.ComputeHash(data, p, Tweak));
-
                 }
 
                 hasher.Reset();
@@ -339,6 +342,7 @@ public class PolyXorHashTests
                 PolyXorHash128.X86.Hash256(data, parameters, ref accum);
             else
                 PolyXorHash128.Hash128(data, parameters, ref accum);
+
             Assert.Equal(expected, PolyXorHash128.ToUInt128(accum));
         }
     }
@@ -389,6 +393,7 @@ public class PolyXorHashTests
             Assert.Equal(expected, hasher.FinalizeAvalanche(Tweak));
             if (System.Runtime.Intrinsics.X86.Aes.IsSupported || ArmAes.IsSupported)
                 Assert.Equal(ReferenceMac(raw, Key, new UInt128(0, 42)), hasher.FinalizeMac(new UInt128(0, 42)));
+
             hasher.Reset();
             Assert.Equal(0UL, hasher.Count);
             Assert.Equal(PolyXorHash128.ComputeHashRaw([], parameters), hasher.FinalizeRaw());
@@ -423,6 +428,7 @@ public class PolyXorHashTests
         Assert.Throws<InvalidOperationException>(() => entropy.CreateHasher().FinalizeMac(default));
         if (!System.Runtime.Intrinsics.X86.Aes.IsSupported && !ArmAes.IsSupported)
             return;
+
         PolyXorHashParams parameters = new PolyXorHashParams(Key);
         UInt128 nonce = new UInt128(0, 42);
         UInt128 tag = PolyXorHash128.ComputeMac("abc"u8, parameters, nonce);

@@ -46,8 +46,10 @@ public static class CityHash32
 
         if (len <= 4)
             return Hash32Len0to4(data, len, seed);
+
         if (len <= 12)
             return Hash32Len5to12(data, len, seed);
+
         if (len <= 24)
             return Hash32Len13to24(data, len, seed);
 

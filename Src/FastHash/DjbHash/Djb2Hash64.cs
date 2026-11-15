@@ -36,6 +36,7 @@ public static class Djb2Hash64
         ulong hash = InitHash;
 
         int i = 0;
+
         for (; i <= data.Length - 4; i += 4)
         {
             // Four recurrence steps; the weighted bytes sum to at most 9,450,300.
@@ -43,6 +44,7 @@ public static class Djb2Hash64
                          + ((uint)Unsafe.Add(ref dataReference, i + 1) * 1089)
                          + ((uint)Unsafe.Add(ref dataReference, i + 2) * 33)
                          + Unsafe.Add(ref dataReference, i + 3);
+
             hash = (hash * 1185921) + chunk;
         }
 
@@ -50,6 +52,7 @@ public static class Djb2Hash64
         {
             uint chunk = ((uint)Unsafe.Add(ref dataReference, i) * 33)
                          + Unsafe.Add(ref dataReference, i + 1);
+
             hash = (hash * 1089) + chunk;
             i += 2;
         }

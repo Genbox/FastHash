@@ -34,6 +34,7 @@ public static class Djb2AltHash32
 
         uint hash = InitHash;
         int i = 0;
+
         do
         {
             hash = ((hash << 5) + hash) ^ Unsafe.Add(ref dataReference, i);

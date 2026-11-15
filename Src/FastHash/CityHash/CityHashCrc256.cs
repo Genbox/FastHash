@@ -25,6 +25,7 @@ public static class CityHashCrc256
     {
         if (!IsSupported)
             throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
+
         if (result.Length < 4)
             throw new ArgumentException("The result span must contain at least four ulong values.", nameof(result));
 
@@ -34,6 +35,7 @@ public static class CityHashCrc256
     internal static void ComputeHashCore(ReadOnlySpan<byte> data, Span<ulong> result)
     {
         uint length = (uint)data.Length;
+
         if (length >= 240)
         {
             CityHashCrc256Long(data, length, 0, result);

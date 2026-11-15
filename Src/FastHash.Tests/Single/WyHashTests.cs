@@ -144,6 +144,7 @@ public class WyHashTests
             12808224424451380151UL,
             ulong.MaxValue
         ];
+
         Span<byte> data = stackalloc byte[8];
 
         foreach (ulong input in inputs)

@@ -32,6 +32,7 @@ public static class Djb2Hash32
         uint hash = InitHash;
 
         int i = 0;
+
         for (; i <= data.Length - 4; i += 4)
         {
             // Expand four h = h * 33 + byte steps to shorten the dependency chain.
@@ -47,6 +48,7 @@ public static class Djb2Hash32
             hash = (hash * 1089)
                    + ((uint)Unsafe.Add(ref dataReference, i) * 33)
                    + Unsafe.Add(ref dataReference, i + 1);
+
             i += 2;
         }
 
