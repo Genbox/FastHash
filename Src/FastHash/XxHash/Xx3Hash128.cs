@@ -21,7 +21,7 @@ public static class Xx3Hash128
         uint inputHi = (uint)(input >> 32);
         ulong input64 = inputLo + ((ulong)inputHi << 32);
         ulong keyed = input64 ^ SECRET_16_24_XOR;
-        Xx3Hash128Result result = ComputeIndexFinal(keyed);
+        UInt128Words result = ComputeIndexFinal(keyed);
         return new UInt128(result.High, result.Low);
     }
 
@@ -39,18 +39,18 @@ public static class Xx3Hash128
         ulong input64 = inputLo + ((ulong)inputHi << 32);
         ulong bitflip = SECRET_16_24_XOR + seed;
         ulong keyed = input64 ^ bitflip;
-        Xx3Hash128Result result = ComputeIndexFinal(keyed);
+        UInt128Words result = ComputeIndexFinal(keyed);
         return new UInt128(result.High, result.Low);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static Xx3Hash128Result ComputeIndexFinal(ulong keyed)
+    private static UInt128Words ComputeIndexFinal(ulong keyed)
     {
         ulong productHigh = BigMul(keyed, PRIME64_1 + 32UL, out ulong productLow);
         ulong high = productHigh + (productLow << 1);
         ulong low = productLow ^ (high >> 3);
         low = XXH_xorshift64(low, 35) * 0x9FB21C651E98DF25UL;
-        return new Xx3Hash128Result(XXH3_avalanche(high), XXH_xorshift64(low, 28));
+        return new UInt128Words(XXH3_avalanche(high), XXH_xorshift64(low, 28));
     }
 
     /// <summary>Computes a hash for the supplied data using a zero seed.</summary>
@@ -64,11 +64,11 @@ public static class Xx3Hash128
     /// <returns>The 128-bit hash.</returns>
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data, ulong seed)
     {
-        Xx3Hash128Result result = ComputeHashResult(data, seed);
+        UInt128Words result = ComputeHashResult(data, seed);
         return new UInt128(result.High, result.Low);
     }
 
-    private static Xx3Hash128Result ComputeHashResult(ReadOnlySpan<byte> data, ulong seed)
+    private static UInt128Words ComputeHashResult(ReadOnlySpan<byte> data, ulong seed)
     {
         int length = data.Length;
         if (length <= 16)
@@ -80,7 +80,7 @@ public static class Xx3Hash128
         return XXH3_hashLong_128b_withSeed(data, length, seed);
     }
 
-    private static Xx3Hash128Result XXH3_hashLong_128b_withSeed(ReadOnlySpan<byte> input, int len, ulong seed64)
+    private static UInt128Words XXH3_hashLong_128b_withSeed(ReadOnlySpan<byte> input, int len, ulong seed64)
     {
         if (seed64 == 0)
             return XXH3_hashLong_128b_internal(input, len, kSecret, SECRET_DEFAULT_SIZE);
@@ -90,17 +90,17 @@ public static class Xx3Hash128
         return XXH3_hashLong_128b_internal(input, len, customSecret, SECRET_DEFAULT_SIZE);
     }
 
-    private static Xx3Hash128Result XXH3_hashLong_128b_internal(ReadOnlySpan<byte> input, int len, ReadOnlySpan<byte> secret, int secretSize)
+    private static UInt128Words XXH3_hashLong_128b_internal(ReadOnlySpan<byte> input, int len, ReadOnlySpan<byte> secret, int secretSize)
     {
         Span<ulong> acc = stackalloc ulong[ACC_NB];
         INIT_ACC.AsSpan().CopyTo(acc);
 
         XXH3_hashLong_internal_loop(acc, input, len, secret, secretSize);
 
-        return new Xx3Hash128Result(XXH3_mergeAccs(acc, secret, secretSize - ACC_SIZE - SECRET_MERGEACCS_START, ~((ulong)len * PRIME64_2)), XXH3_mergeAccs(acc, secret, SECRET_MERGEACCS_START, (ulong)len * PRIME64_1));
+        return new UInt128Words(XXH3_mergeAccs(acc, secret, secretSize - ACC_SIZE - SECRET_MERGEACCS_START, ~((ulong)len * PRIME64_2)), XXH3_mergeAccs(acc, secret, SECRET_MERGEACCS_START, (ulong)len * PRIME64_1));
     }
 
-    private static Xx3Hash128Result XXH3_len_0to16_128b(ReadOnlySpan<byte> input, int len, ulong seed)
+    private static UInt128Words XXH3_len_0to16_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         if (len > 8) return XXH3_len_9to16_128b(input, len, seed);
         if (len >= 4) return XXH3_len_4to8_128b(input, len, seed);
@@ -108,14 +108,14 @@ public static class Xx3Hash128
         {
             ulong bitflipl = SECRET64_064 ^ SECRET64_072;
             ulong bitfliph = SECRET64_080 ^ SECRET64_088;
-            return new Xx3Hash128Result(YC_xmxmx_XXH_64(seed ^ bitfliph), YC_xmxmx_XXH_64(seed ^ bitflipl));
+            return new UInt128Words(YC_xmxmx_XXH_64(seed ^ bitfliph), YC_xmxmx_XXH_64(seed ^ bitflipl));
         }
     }
 
 #if NET5_0_OR_GREATER
     [SkipLocalsInit]
 #endif
-    private static Xx3Hash128Result XXH3_len_17to128_128b(ReadOnlySpan<byte> input, int len, ulong seed)
+    private static UInt128Words XXH3_len_17to128_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         // XXH_ASSERT(16 < len && len <= 128);
 
@@ -139,10 +139,10 @@ public static class Xx3Hash128
 
         ulong resultLow = low + high;
         ulong resultHigh = (low * PRIME64_1) + (high * PRIME64_4) + (((ulong)len - seed) * PRIME64_2);
-        return new Xx3Hash128Result(0 - XXH3_avalanche(resultHigh), XXH3_avalanche(resultLow));
+        return new UInt128Words(0 - XXH3_avalanche(resultHigh), XXH3_avalanche(resultLow));
     }
 
-    private static Xx3Hash128Result XXH3_len_9to16_128b(ReadOnlySpan<byte> input, int len, ulong seed)
+    private static UInt128Words XXH3_len_9to16_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         ref byte inputReference = ref MemoryMarshal.GetReference(input);
         ulong bitflipl = (SECRET64_032 ^ SECRET64_040) - seed;
@@ -155,10 +155,10 @@ public static class Xx3Hash128
         high += input_hi + XXH_mult32to64((uint)input_hi, PRIME32_2 - 1);
         low ^= ByteSwap(high);
         ulong resultHigh = BigMul(low, PRIME64_2, out ulong resultLow);
-        return new Xx3Hash128Result(XXH3_avalanche(resultHigh + (high * PRIME64_2)), XXH3_avalanche(resultLow));
+        return new UInt128Words(XXH3_avalanche(resultHigh + (high * PRIME64_2)), XXH3_avalanche(resultLow));
     }
 
-    private static Xx3Hash128Result XXH3_len_1to3_128b(ReadOnlySpan<byte> input, int len, ulong seed)
+    private static UInt128Words XXH3_len_1to3_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         ref byte inputReference = ref MemoryMarshal.GetReference(input);
         /* A doubled version of 1to3_64b with different constants. */
@@ -182,10 +182,10 @@ public static class Xx3Hash128
         ulong bitfliph = (SECRET32_008 ^ SECRET32_012) - seed;
         ulong keyed_lo = combinedl ^ bitflipl;
         ulong keyed_hi = combinedh ^ bitfliph;
-        return new Xx3Hash128Result(YC_xmxmx_XXH_64(keyed_hi), YC_xmxmx_XXH_64(keyed_lo));
+        return new UInt128Words(YC_xmxmx_XXH_64(keyed_hi), YC_xmxmx_XXH_64(keyed_lo));
     }
 
-    private static Xx3Hash128Result XXH3_len_4to8_128b(ReadOnlySpan<byte> input, int len, ulong seed)
+    private static UInt128Words XXH3_len_4to8_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         ref byte inputReference = ref MemoryMarshal.GetReference(input);
         // XXH_ASSERT(input != NULL);
@@ -203,13 +203,13 @@ public static class Xx3Hash128
         ulong high = productHigh + (productLow << 1);
         ulong low = productLow ^ (high >> 3);
         low = XXH_xorshift64(low, 35) * 0x9FB21C651E98DF25UL;
-        return new Xx3Hash128Result(XXH3_avalanche(high), XXH_xorshift64(low, 28));
+        return new UInt128Words(XXH3_avalanche(high), XXH_xorshift64(low, 28));
     }
 
 #if NET5_0_OR_GREATER
     [SkipLocalsInit]
 #endif
-    private static Xx3Hash128Result XXH3_len_129to240_128b(ReadOnlySpan<byte> input, int len, ulong seed)
+    private static UInt128Words XXH3_len_129to240_128b(ReadOnlySpan<byte> input, int len, ulong seed)
     {
         ulong low = (ulong)len * PRIME64_1;
         ulong high = 0;
@@ -232,7 +232,7 @@ public static class Xx3Hash128
 
         ulong resultLow = low + high;
         ulong resultHigh = (low * PRIME64_1) + (high * PRIME64_4) + (((ulong)len - seed) * PRIME64_2);
-        return new Xx3Hash128Result(0 - XXH3_avalanche(resultHigh), XXH3_avalanche(resultLow));
+        return new UInt128Words(0 - XXH3_avalanche(resultHigh), XXH3_avalanche(resultLow));
     }
 
     private static void XXH128_mix32B(ref ulong low, ref ulong high, ReadOnlySpan<byte> input, int offset1, int offset2, ulong secret0, ulong secret1, ulong secret2, ulong secret3, ulong seed)
@@ -244,16 +244,4 @@ public static class Xx3Hash128
         high ^= Read64(ref inputReference, offset1) + Read64(ref inputReference, offset1 + 8);
     }
 
-    [StructLayout(LayoutKind.Sequential)]
-    private readonly struct Xx3Hash128Result
-    {
-        internal readonly ulong Low;
-        internal readonly ulong High;
-
-        internal Xx3Hash128Result(ulong high, ulong low)
-        {
-            Low = low;
-            High = high;
-        }
-    }
 }
