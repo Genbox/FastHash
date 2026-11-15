@@ -4,6 +4,10 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using static Genbox.FastHash.FarshHash.FarshHashConstants;
 
+#if NET8_0_OR_GREATER
+using System.Runtime.Intrinsics.X86;
+#endif
+
 namespace Genbox.FastHash.FarshHash;
 
 /// <summary>Provides the 32-bit FARSH algorithm.</summary>
@@ -35,7 +39,17 @@ public static class FarshHash32
     /// <param name="data">The bytes to hash.</param>
     /// <param name="seed">The hash seed.</param>
     /// <returns>The 32-bit FARSH value.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static uint ComputeHash(ReadOnlySpan<byte> data, ulong seed)
+    {
+#if NET8_0_OR_GREATER
+        if (data.Length >= 64 && Avx2.IsSupported)
+            return FarshHashAvx2.Hash32(data, seed);
+#endif
+        return HashScalar(data, seed);
+    }
+
+    private static uint HashScalar(ReadOnlySpan<byte> data, ulong seed)
     {
         ulong sum = seed;
         uint length = (uint)data.Length;

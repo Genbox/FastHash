@@ -59,12 +59,17 @@ public static class ClHash64
     /// <returns>The 64-bit hash.</returns>
     /// <exception cref="ArgumentException"><paramref name="key" /> is invalid.</exception>
     /// <exception cref="PlatformNotSupportedException">Required CPU intrinsics are unavailable.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeHash(ReadOnlySpan<byte> data, ReadOnlySpan<ulong> key)
     {
         if (!IsSupported)
             throw new PlatformNotSupportedException("CLHash requires PCLMULQDQ, SSE2, and SSSE3 intrinsics.");
 
         ValidateKey(key);
+#if NET10_0_OR_GREATER
+        if (data.Length >= 256 && Avx2.IsSupported && Pclmulqdq.V256.IsSupported)
+            return ComputeHashCoreAvx2(data, key);
+#endif
         return ComputeHashCore(data, key);
     }
 
@@ -82,6 +87,9 @@ public static class ClHash64
             throw new ArgumentException("CLHash keys must have a non-zero, non-degenerate polynomial multiplier.", paramName);
     }
 
+#if NET10_0_OR_GREATER
+    [MethodImpl(MethodImplOptions.NoInlining)]
+#endif
     private static ulong ComputeHashCore(ReadOnlySpan<byte> data, ReadOnlySpan<ulong> key)
     {
         int lengthBytes = data.Length;
@@ -393,5 +401,128 @@ public static class ClHash64
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Vector128<byte> ClMul(Vector128<byte> left, Vector128<byte> right, [ConstantExpected]byte control) => Pclmulqdq.CarrylessMultiply(left.AsInt64(), right.AsInt64(), control).AsByte();
+#if NET10_0_OR_GREATER
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static ulong ComputeHashCoreAvx2(ReadOnlySpan<byte> data, ReadOnlySpan<ulong> key)
+    {
+        int lengthBytes = data.Length;
+
+        Vector128<byte> polyValue = Load128(key, WordsPerBlock);
+        polyValue = Sse2.And(polyValue.AsUInt32(), Vector128.Create(0xffffffffU, 0xffffffffU, 0xffffffffU, 0x3fffffffU)).AsByte();
+
+        int fullWords = lengthBytes / sizeof(ulong);
+        int wordsIncludingPartial = ((lengthBytes + sizeof(ulong)) - 1) / sizeof(ulong);
+
+        if (WordsPerBlock < wordsIncludingPartial)
+        {
+            Vector128<byte> acc = ClMulProductAvx2(key, data, 0, WordsPerBlock);
+            int t = WordsPerBlock;
+
+            for (; t + WordsPerBlock <= fullWords; t += WordsPerBlock)
+            {
+                acc = Mul128By128To128LazyMod127(polyValue, acc);
+                Vector128<byte> h1 = ClMulProductAvx2(key, data, t * sizeof(ulong), WordsPerBlock);
+                acc = Sse2.Xor(acc, h1);
+            }
+
+            int remain = fullWords - t;
+
+            if (remain != 0)
+            {
+                acc = Mul128By128To128LazyMod127(polyValue, acc);
+
+                Vector128<byte> h1;
+
+                if (lengthBytes % sizeof(ulong) == 0)
+                    h1 = ClMulProductAvx2(key, data, t * sizeof(ulong), remain);
+                else
+                {
+                    ulong lastWord = CreateLastWord(data, fullWords * sizeof(ulong), lengthBytes);
+                    h1 = ClMulProductAvx2(key, data, t * sizeof(ulong), remain, lastWord);
+                }
+
+                acc = Sse2.Xor(acc, h1);
+            }
+            else if (lengthBytes % sizeof(ulong) != 0)
+            {
+                acc = Mul128By128To128LazyMod127(polyValue, acc);
+                ulong lastWord = CreateLastWord(data, fullWords * sizeof(ulong), lengthBytes);
+                Vector128<byte> h1 = ClMulHalfScalarProductOnlyExtraWord(key, lastWord);
+                acc = Sse2.Xor(acc, h1);
+            }
+
+            Vector128<byte> finalKey = Load128(key, WordsPerBlock + 2);
+            ulong keyLength = key[WordsPerBlock + 4];
+            return Simple128To64HashWithLength(acc, finalKey, keyLength, (ulong)lengthBytes);
+        }
+
+        {
+            Vector128<byte> acc;
+
+            if (lengthBytes % sizeof(ulong) == 0)
+                acc = ClMulProductAvx2(key, data, 0, fullWords);
+            else
+            {
+                ulong lastWord = CreateLastWord(data, fullWords * sizeof(ulong), lengthBytes);
+                acc = ClMulProductAvx2(key, data, 0, fullWords, lastWord);
+            }
+
+            ulong keyLength = key[WordsPerBlock + 4];
+            acc = Sse2.Xor(acc, LazyLengthHash(keyLength, (ulong)lengthBytes));
+            return PrecompReduction64(acc);
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Vector128<byte> ClMulProductAvx2(ReadOnlySpan<ulong> keys, ReadOnlySpan<byte> data, int offset, int lengthWords) => ClMulProductAvx2(keys, data, offset, lengthWords, false, 0);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static Vector128<byte> ClMulProductAvx2(ReadOnlySpan<ulong> keys, ReadOnlySpan<byte> data, int offset, int lengthWords, ulong extraWord) => ClMulProductAvx2(keys, data, offset, lengthWords, true, extraWord);
+
+    private static Vector128<byte> ClMulProductAvx2(ReadOnlySpan<ulong> keys, ReadOnlySpan<byte> data, int offset, int lengthWords, bool hasExtraWord, ulong extraWord)
+    {
+        int vectorWords = lengthWords & ~3;
+        Vector128<byte> sum = Vector128<byte>.Zero;
+
+        if (vectorWords > 0)
+        {
+            ref byte vectorData = ref Unsafe.Add(ref MemoryMarshal.GetReference(data), offset);
+            ref ulong vectorKeys = ref MemoryMarshal.GetReference(keys);
+            sum = ClMulAvx2(ref vectorKeys, ref vectorData, vectorWords);
+        }
+
+        int remaining = lengthWords - vectorWords;
+
+        if (remaining > 0 || hasExtraWord)
+        {
+            keys = keys.Slice(vectorWords);
+            offset += vectorWords * sizeof(ulong);
+            Vector128<byte> tail = hasExtraWord
+                ? ClMulHalfScalarProductWithTailWithoutReductionWithExtraWord(keys, data, offset, remaining, extraWord)
+                : ClMulHalfScalarProductWithTailWithoutReduction(keys, data, offset, remaining);
+
+            sum = Sse2.Xor(sum, tail);
+        }
+
+        return sum;
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static Vector128<byte> ClMulAvx2(ref ulong keys, ref byte data, int lengthWords)
+    {
+        Vector256<ulong> sum = Vector256<ulong>.Zero;
+
+        do
+        {
+            Vector256<ulong> keyed = Avx2.Xor(Vector256.LoadUnsafe(ref keys), Unsafe.ReadUnaligned<Vector256<ulong>>(ref data));
+            sum = Avx2.Xor(sum, Pclmulqdq.V256.CarrylessMultiply(keyed, keyed, 0x10));
+            keys = ref Unsafe.Add(ref keys, 4);
+            data = ref Unsafe.Add(ref data, 32);
+            lengthWords -= 4;
+        } while (lengthWords != 0);
+
+        return Sse2.Xor(sum.GetLower().AsByte(), sum.GetUpper().AsByte());
+    }
+#endif
 }
 #endif

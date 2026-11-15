@@ -5,6 +5,10 @@ using System.Runtime.InteropServices;
 using static Genbox.FastHash.FarshHash.FarshHashConstants;
 using static Genbox.FastHash.FarshHash.FarshHash32;
 
+#if NET8_0_OR_GREATER
+using System.Runtime.Intrinsics.X86;
+#endif
+
 namespace Genbox.FastHash.FarshHash;
 
 /// <summary>Provides two packed 32-bit FARSH outputs corresponding to <c>farsh_n</c> with <c>n = 2</c>.</summary>
@@ -43,7 +47,40 @@ public static class FarshHash64
     /// <param name="data">The bytes to hash.</param>
     /// <param name="seed">The hash seed.</param>
     /// <returns>Hash 0 in the low 32 bits and hash 1 in the high 32 bits.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeHash(ReadOnlySpan<byte> data, ulong seed)
+    {
+        if (data.Length >= 64)
+        {
+#if NET8_0_OR_GREATER
+            if (Avx2.IsSupported)
+                return FarshHashAvx2.Hash64(data, seed);
+#endif
+            return HashScalar(data, seed);
+        }
+
+        return HashShort(data, seed);
+    }
+
+    // Let Tier1 inline this only when short inputs are hot, keeping bulk callers small.
+    private static ulong HashShort(ReadOnlySpan<byte> data, ulong seed)
+    {
+        ulong lowSum = seed;
+        ulong highSum = seed;
+
+        if (!data.IsEmpty)
+        {
+            farsh_partial_block(data, 0, out ulong lowHash, out ulong highHash);
+            lowSum = farsh_combine(lowSum, lowHash);
+            highSum = farsh_combine(highSum, highHash);
+        }
+
+        uint low = farsh_final(lowSum) ^ FARSH_KEYS[0];
+        uint high = farsh_final(highSum) ^ FARSH_KEYS[4];
+        return low | ((ulong)high << 32);
+    }
+
+    private static ulong HashScalar(ReadOnlySpan<byte> data, ulong seed)
     {
         ulong lowSum = seed;
         ulong highSum = seed;
