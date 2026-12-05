@@ -22,6 +22,7 @@ public static class Rapid3Hash64
     /// <param name="seed">The hash seed.</param>
     /// <param name="secret">An optional array containing at least eight secret values.</param>
     /// <returns>The 64-bit hash.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeHash(ReadOnlySpan<byte> data, ulong seed = 0, ulong[]? secret = null)
     {
         ref byte dataReference = ref MemoryMarshal.GetReference(data);

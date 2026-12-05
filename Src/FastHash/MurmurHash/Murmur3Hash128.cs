@@ -55,6 +55,7 @@ public static class Murmur3Hash128
     /// <param name="data">The bytes to hash.</param>
     /// <param name="seed">The hash seed.</param>
     /// <returns>The 128-bit hash.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data, uint seed)
     {
         ref byte dataReference = ref MemoryMarshal.GetReference(data);

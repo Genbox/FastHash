@@ -22,6 +22,7 @@ public static class Polymur2Hash64
     /// <param name="input">The value to hash.</param>
     /// <param name="seed">The hash seed.</param>
     /// <returns>The 64-bit hash index.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeIndex(ulong input, ulong seed)
     {
         Parameters p = seed == 0 ? _params : CreateParams(seed);

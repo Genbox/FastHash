@@ -60,6 +60,7 @@ public static class CityHash128
 
     // A subroutine for CityHash128().  Returns a decent 128-bit hash for strings
     // of any length representable in signed long.  Based on City and Murmur.
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static UInt128 CityMurmur(ReadOnlySpan<byte> s, uint len, UInt128 seed)
     {
         ref byte sReference = ref MemoryMarshal.GetReference(s);
