@@ -22,4 +22,16 @@ public static class UInt128Extensions
         public ulong High => value._upper;
 #endif
     }
+
+    // Classic extension methods, because extension properties need C# 14 at the call site.
+
+    /// <summary>Gets the low 64 bits of a 128-bit value.</summary>
+    /// <param name="value">The 128-bit value.</param>
+    /// <returns>The low 64 bits of <paramref name="value" />.</returns>
+    public static ulong GetLow(this UInt128 value) => value.Low;
+
+    /// <summary>Gets the high 64 bits of a 128-bit value.</summary>
+    /// <param name="value">The 128-bit value.</param>
+    /// <returns>The high 64 bits of <paramref name="value" />.</returns>
+    public static ulong GetHigh(this UInt128 value) => value.High;
 }
