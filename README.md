@@ -38,6 +38,22 @@ These hash functions are included in the library.
 | [WyHash](https://github.com/wangyi-fudan/wyhash)                                                                                                        | final 2 (`59aacba`), final 3 (`991aa3d`), 4.3.0 (`2ac9a50`) | Wang Yi                                                         | Unlicense             |
 | [xxHash](https://github.com/Cyan4973/xxHash)                                                                                                            |                      0.8.3 (`e626a72`)                      | Yann Collet                                                     | BSD 2-Clause          |
 
+### Frameworks
+
+The package targets .NET Standard 2.0, .NET 8 and .NET 10.
+
+* The hardware hashes (AesniHash, CityHashCrc, CLHash, Gx2Hash, MeowHash and PolyXorHash) need .NET 8 or later. On .NET Standard 2.0 their `IsSupported` is `false` and they throw `PlatformNotSupportedException`.
+* .NET Standard has no `System.UInt128`, so the library provides a minimal stand-in for it there. Use the `GetLow()` and `GetHigh()` extension methods to read its 64-bit halves from any C# version.
+
+### Building
+
+```powershell
+dotnet Build.cs -- build
+dotnet Build.cs -- test
+dotnet Build.cs -- pack
+dotnet Build.cs -- benchmark
+```
+
 ### License
 
 FastHash is licensed under the [MIT license](https://github.com/Genbox/FastHash/blob/main/LICENSE.txt).
