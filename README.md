@@ -40,9 +40,9 @@ These hash functions are included in the library.
 
 ### License
 
-FastHash is licensed under the [MIT license](LICENSE.txt).
+FastHash is licensed under the [MIT license](https://github.com/Genbox/FastHash/blob/main/LICENSE.txt).
 
-The hash functions are ports of the projects listed above and remain subject to their original licenses. The license column shows the license FastHash uses where upstream offers a choice. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) for the full notices.
+The hash functions are ports of the projects listed above and remain subject to their original licenses. The license column shows the license FastHash uses where upstream offers a choice. See [THIRD-PARTY-NOTICES.txt](https://github.com/Genbox/FastHash/blob/main/THIRD-PARTY-NOTICES.txt) for the full notices.
 
 ### Implementation status
 
