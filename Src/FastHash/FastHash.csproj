@@ -6,9 +6,13 @@
     <TargetFrameworks>netstandard2.1;net8.0;net10.0</TargetFrameworks>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <!-- The ported algorithms keep their upstream licences; THIRD-PARTY-NOTICES.txt lists them per folder.
+         SuperFastHash uses the Paul Hsieh derivative license, which has no SPDX id, so only the packed notices cover it. -->
+    <PackageLicenseExpression>MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib AND Unlicense</PackageLicenseExpression>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="..\..\LICENSE.txt" Pack="true" PackagePath="" Visible="false" />
     <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" Visible="false" />
   </ItemGroup>
 
