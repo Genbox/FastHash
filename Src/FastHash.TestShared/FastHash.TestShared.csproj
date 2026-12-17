@@ -1,13 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <EnablePackaging>false</EnablePackaging>
+    <!-- Mult.cs calls Bmi2.X64 through an unsafe helper. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FastHash\FastHash.csproj" />
+    <ProjectReference Include="../FastHash/FastHash.csproj" />
   </ItemGroup>
 
 </Project>

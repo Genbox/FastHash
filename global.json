@@ -6,5 +6,12 @@
   },
   "test": {
     "runner": "Microsoft.Testing.Platform"
+  },
+  "msbuild-sdks": {
+    "Genbox.Sdk.Build": "0.1.0",
+    "Genbox.Sdk.Library": "0.1.0",
+    "Genbox.Sdk.Test": "0.1.0",
+    "Genbox.Sdk.Benchmark": "0.1.0",
+    "Genbox.Sdk.Example": "0.1.0"
   }
 }

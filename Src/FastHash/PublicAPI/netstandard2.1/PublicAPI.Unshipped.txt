@@ -1,0 +1,10 @@
+#nullable enable
+System.UInt128
+System.UInt128.Equals(System.UInt128 other) -> bool
+System.UInt128.UInt128() -> void
+System.UInt128.UInt128(ulong upper, ulong lower) -> void
+override System.UInt128.Equals(object? obj) -> bool
+override System.UInt128.GetHashCode() -> int
+override System.UInt128.ToString() -> string!
+static System.UInt128.operator !=(System.UInt128 left, System.UInt128 right) -> bool
+static System.UInt128.operator ==(System.UInt128 left, System.UInt128 right) -> bool

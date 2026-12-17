@@ -2,7 +2,6 @@
 // Distributed under the BSD 3-Clause license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Diagnostics.CodeAnalysis;
 #if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
@@ -72,7 +71,6 @@ public static class AesniHash128
     }
 
 #if NET8_0_OR_GREATER
-    [SuppressMessage("Major Code Smell", "S907:\"goto\" statement should not be used")]
     internal static Vector128<byte> Hash128(ReadOnlySpan<byte> data, uint seed = 0)
     {
         uint len = (uint)data.Length;

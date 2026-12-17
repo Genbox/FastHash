@@ -3,6 +3,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 #if NET8_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
 #endif
@@ -262,6 +263,6 @@ public static class MeowHash128
     private static void paddq(ref Vector128<byte> A, Vector128<byte> B) => A = Sse2.Add(A.AsUInt64(), B.AsUInt64()).AsByte();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static void palignr(ref Vector128<byte> A, Vector128<byte> B, byte i) => A = Ssse3.AlignRight(A, B, i);
+    private static void palignr(ref Vector128<byte> A, Vector128<byte> B, [ConstantExpected] byte i) => A = Ssse3.AlignRight(A, B, i);
 #endif
 }

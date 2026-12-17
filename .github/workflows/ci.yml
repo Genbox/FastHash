@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_call:
+    inputs:
+      release:
+        description: Require publishing metadata and a package version matching the release tag.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.runner }}, ${{ matrix.configuration }})
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [ Debug, Release ]
+        runner: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]') }}
+        # Only the first runner packs in Release.
+        include:
+          - runner: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]')[0] }}
+            configuration: Release
+            primary: true
+    uses: Genbox/.github/.github/workflows/shared-validate.yml@11645dedffc72f0e08293fa504d431519f6e321f # 0.1.0
+    with:
+      runner: ${{ matrix.runner }}
+      dotnet-versions: ${{ vars.CI_DOTNET_VERSIONS }}
+      lfs: ${{ vars.CI_LFS == 'true' }}
+      configuration: ${{ matrix.configuration }}
+      artifact-suffix: ${{ matrix.configuration }}-${{ matrix.runner }}
+      cache-dependency-path: Src/**/packages.lock.json
+      pack: ${{ matrix.primary == true }}
+      release: ${{ inputs.release == true && matrix.primary == true }}
+      coverage: true

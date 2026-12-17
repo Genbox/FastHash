@@ -1,0 +1,31 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    if: vars.ENABLE_CODEQL == 'true' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: Genbox/.github/.github/workflows/shared-codeql.yml@11645dedffc72f0e08293fa504d431519f6e321f # 0.1.0
+    with:
+      runner: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]')[0] }}
+      dotnet-versions: ${{ vars.CI_DOTNET_VERSIONS }}
+      lfs: ${{ vars.CI_LFS == 'true' }}
+      cache-dependency-path: Src/**/packages.lock.json

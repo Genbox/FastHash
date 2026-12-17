@@ -1,5 +1,6 @@
 // C# port of orlp/polyxor 0.1.0 (3123eb6). Copyright (c) 2026 Orson Peters.
 // Distributed under the zlib license; see THIRD-PARTY-NOTICES.txt at the repository root.
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 #if NET8_0_OR_GREATER
 using System.Runtime.InteropServices;
@@ -57,6 +58,7 @@ public static class PolyXorHash128
     /// <remarks>Expands the key on each call. Reuse <see cref="PolyXorHashParams" /> when hashing multiple messages.</remarks>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     /// <exception cref="System.Security.Cryptography.CryptographicException">AES key expansion failed.</exception>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "The key and parameters overloads differ in their required argument; tweak is optional on both.")]
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data, UInt128 key, ulong tweak = 0) => ComputeHash(data, new PolyXorHashParams(key), tweak);
 
     /// <summary>Computes an avalanched hash using reusable parameters.</summary>
@@ -66,6 +68,7 @@ public static class PolyXorHash128
     /// <returns>The 128-bit hash.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="parameters" /> is <see langword="null" />.</exception>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "The key and parameters overloads differ in their required argument; tweak is optional on both.")]
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data, PolyXorHashParams parameters, ulong tweak = 0)
     {
 #if NET8_0_OR_GREATER
@@ -149,6 +152,7 @@ public static class PolyXorHash128
     /// <remarks>Expands the key on each call. Reuse <see cref="PolyXorHashParams" /> when hashing multiple integers.</remarks>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     /// <exception cref="System.Security.Cryptography.CryptographicException">AES key expansion failed.</exception>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "The key and parameters overloads differ in their required argument; tweak is optional on both.")]
     public static UInt128 ComputeIndex(ulong input, UInt128 key, ulong tweak = 0) => ComputeIndex(input, new PolyXorHashParams(key), tweak);
 
     /// <summary>Hashes a 64-bit integer using reusable parameters.</summary>
@@ -159,6 +163,7 @@ public static class PolyXorHash128
     /// <exception cref="ArgumentNullException"><paramref name="parameters" /> is <see langword="null" />.</exception>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "The key and parameters overloads differ in their required argument; tweak is optional on both.")]
     public static UInt128 ComputeIndex(ulong input, PolyXorHashParams parameters, ulong tweak = 0)
     {
 #if NET8_0_OR_GREATER

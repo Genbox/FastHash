@@ -1,11 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Benchmark">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FastHash.TestShared\FastHash.TestShared.csproj" />
+    <ProjectReference Include="../FastHash.TestShared/FastHash.TestShared.csproj" />
   </ItemGroup>
 
 </Project>

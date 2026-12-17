@@ -1,0 +1,310 @@
+#nullable enable
+Genbox.FastHash.AbslHash.AbslHash64
+Genbox.FastHash.AesniHash.AesniHash128
+Genbox.FastHash.AesniHash.AesniHash64
+Genbox.FastHash.CityHash.CityHash128
+Genbox.FastHash.CityHash.CityHash32
+Genbox.FastHash.CityHash.CityHash64
+Genbox.FastHash.CityHash.CityHashCrc128
+Genbox.FastHash.CityHash.CityHashCrc256
+Genbox.FastHash.ClHash.ClHash64
+Genbox.FastHash.DjbHash.Djb2AltHash32
+Genbox.FastHash.DjbHash.Djb2AltHash64
+Genbox.FastHash.DjbHash.Djb2Hash32
+Genbox.FastHash.DjbHash.Djb2Hash64
+Genbox.FastHash.FarmHash.FarmHash128
+Genbox.FastHash.FarmHash.FarmHash32
+Genbox.FastHash.FarmHash.FarmHash64
+Genbox.FastHash.FarshHash.FarshHash32
+Genbox.FastHash.FarshHash.FarshHash64
+Genbox.FastHash.FnvHash.Fnv1aHash32
+Genbox.FastHash.FnvHash.Fnv1aHash64
+Genbox.FastHash.FoldHash.FoldHash64
+Genbox.FastHash.FoldHash.FoldHashQuality64
+Genbox.FastHash.GxHash.Gx2Hash128
+Genbox.FastHash.GxHash.Gx2Hash32
+Genbox.FastHash.GxHash.Gx2Hash64
+Genbox.FastHash.HighwayHash.HighwayHash64
+Genbox.FastHash.MarvinHash.MarvinHash32
+Genbox.FastHash.MarvinHash.MarvinHash64
+Genbox.FastHash.MeowHash.MeowHash128
+Genbox.FastHash.MeowHash.MeowHash64
+Genbox.FastHash.MixFunctions
+Genbox.FastHash.MurmurHash.Murmur3Hash128
+Genbox.FastHash.MurmurHash.Murmur3Hash32
+Genbox.FastHash.PolyXorHash.PolyXorHash128
+Genbox.FastHash.PolyXorHash.PolyXorHashParams
+Genbox.FastHash.PolyXorHash.PolyXorHashParams.CreateHasher() -> Genbox.FastHash.PolyXorHash.PolyXorHasher!
+Genbox.FastHash.PolyXorHash.PolyXorHashParams.PolyXorHashParams(System.UInt128 key) -> void
+Genbox.FastHash.PolyXorHash.PolyXorHasher
+Genbox.FastHash.PolyXorHash.PolyXorHasher.Clone() -> Genbox.FastHash.PolyXorHash.PolyXorHasher!
+Genbox.FastHash.PolyXorHash.PolyXorHasher.Count.get -> ulong
+Genbox.FastHash.PolyXorHash.PolyXorHasher.FinalizeAvalanche(ulong tweak = 0) -> System.UInt128
+Genbox.FastHash.PolyXorHash.PolyXorHasher.FinalizeMac(System.UInt128 nonce) -> System.UInt128
+Genbox.FastHash.PolyXorHash.PolyXorHasher.FinalizeRaw() -> System.UInt128
+Genbox.FastHash.PolyXorHash.PolyXorHasher.PolyXorHasher(Genbox.FastHash.PolyXorHash.PolyXorHashParams! parameters) -> void
+Genbox.FastHash.PolyXorHash.PolyXorHasher.Reset() -> void
+Genbox.FastHash.PolyXorHash.PolyXorHasher.Update(System.ReadOnlySpan<byte> data) -> void
+Genbox.FastHash.PolymurHash.Polymur2Hash64
+Genbox.FastHash.PolymurHash.PolymurHashParams
+Genbox.FastHash.PolymurHash.PolymurHashParams.PolymurHashParams(ulong seed) -> void
+Genbox.FastHash.RapidHash.Rapid3Hash64
+Genbox.FastHash.RapidHash.Rapid3HashMicro64
+Genbox.FastHash.RapidHash.Rapid3HashNano64
+Genbox.FastHash.SipHash.SipHash64
+Genbox.FastHash.SuperFastHash.SuperFastHash32
+Genbox.FastHash.T1haHash.T1ha2Hash64
+Genbox.FastHash.UInt128Extensions
+Genbox.FastHash.UInt128Extensions.extension(System.UInt128)
+Genbox.FastHash.UInt128Extensions.extension(System.UInt128).High.get -> ulong
+Genbox.FastHash.UInt128Extensions.extension(System.UInt128).Low.get -> ulong
+Genbox.FastHash.WyHash.Wy2Hash64
+Genbox.FastHash.WyHash.Wy3Hash64
+Genbox.FastHash.WyHash.Wy4Hash64
+Genbox.FastHash.XxHash.Xx3Hash128
+Genbox.FastHash.XxHash.Xx3Hash64
+Genbox.FastHash.XxHash.XxHash32
+Genbox.FastHash.XxHash.XxHash64
+const Genbox.FastHash.PolyXorHash.PolyXorHashParams.EntropyNeeded = 4160 -> int
+static Genbox.FastHash.AbslHash.AbslHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.AbslHash.AbslHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.AbslHash.AbslHash64.IsSimdSupported.get -> bool
+static Genbox.FastHash.AesniHash.AesniHash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.AesniHash.AesniHash128.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> System.UInt128
+static Genbox.FastHash.AesniHash.AesniHash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.AesniHash.AesniHash128.ComputeIndex(ulong input, uint seed) -> System.UInt128
+static Genbox.FastHash.AesniHash.AesniHash128.IsSupported.get -> bool
+static Genbox.FastHash.AesniHash.AesniHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.AesniHash.AesniHash64.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> ulong
+static Genbox.FastHash.AesniHash.AesniHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.AesniHash.AesniHash64.ComputeIndex(ulong input, uint seed) -> ulong
+static Genbox.FastHash.AesniHash.AesniHash64.IsSupported.get -> bool
+static Genbox.FastHash.CityHash.CityHash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.CityHash.CityHash128.ComputeHash(System.ReadOnlySpan<byte> data, System.UInt128 seed) -> System.UInt128
+static Genbox.FastHash.CityHash.CityHash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.CityHash.CityHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.CityHash.CityHash32.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> uint
+static Genbox.FastHash.CityHash.CityHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.CityHash.CityHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.CityHash.CityHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.CityHash.CityHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1, ulong seed2) -> ulong
+static Genbox.FastHash.CityHash.CityHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.CityHash.CityHashCrc128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.CityHash.CityHashCrc128.ComputeHash(System.ReadOnlySpan<byte> data, System.UInt128 seed) -> System.UInt128
+static Genbox.FastHash.CityHash.CityHashCrc128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.CityHash.CityHashCrc128.IsSupported.get -> bool
+static Genbox.FastHash.CityHash.CityHashCrc256.ComputeHash(System.ReadOnlySpan<byte> data, System.Span<ulong> result) -> void
+static Genbox.FastHash.CityHash.CityHashCrc256.IsSupported.get -> bool
+static Genbox.FastHash.ClHash.ClHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.ClHash.ClHash64.ComputeHash(System.ReadOnlySpan<byte> data, System.ReadOnlySpan<ulong> key) -> ulong
+static Genbox.FastHash.ClHash.ClHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1, ulong seed2) -> ulong
+static Genbox.FastHash.ClHash.ClHash64.CreateKey(ulong seed1, ulong seed2) -> ulong[]!
+static Genbox.FastHash.ClHash.ClHash64.IsSupported.get -> bool
+static Genbox.FastHash.DjbHash.Djb2AltHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.DjbHash.Djb2AltHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.DjbHash.Djb2AltHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.DjbHash.Djb2AltHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.DjbHash.Djb2Hash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.DjbHash.Djb2Hash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.DjbHash.Djb2Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.DjbHash.Djb2Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.FarmHash.FarmHash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.FarmHash.FarmHash128.ComputeHash(System.ReadOnlySpan<byte> data, System.UInt128 seed) -> System.UInt128
+static Genbox.FastHash.FarmHash.FarmHash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.FarmHash.FarmHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.FarmHash.FarmHash32.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> uint
+static Genbox.FastHash.FarmHash.FarmHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.FarmHash.FarmHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.FarmHash.FarmHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.FarmHash.FarmHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1, ulong seed2) -> ulong
+static Genbox.FastHash.FarmHash.FarmHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.FarshHash.FarshHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.FarshHash.FarshHash32.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> uint
+static Genbox.FastHash.FarshHash.FarshHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.FarshHash.FarshHash32.ComputeIndex(uint input, ulong seed) -> uint
+static Genbox.FastHash.FarshHash.FarshHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.FarshHash.FarshHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.FarshHash.FarshHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.FarshHash.FarshHash64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.FnvHash.Fnv1aHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.FnvHash.Fnv1aHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.FnvHash.Fnv1aHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.FnvHash.Fnv1aHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.FoldHash.FoldHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.FoldHash.FoldHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed, ulong[]? sharedSeed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong[]? sharedSeed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.FoldHash.FoldHash64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHashQuality64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.FoldHash.FoldHashQuality64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHashQuality64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed, ulong[]? sharedSeed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHashQuality64.ComputeHash(System.ReadOnlySpan<byte> data, ulong[]? sharedSeed) -> ulong
+static Genbox.FastHash.FoldHash.FoldHashQuality64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.FoldHash.FoldHashQuality64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.GxHash.Gx2Hash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.GxHash.Gx2Hash128.ComputeHash(System.ReadOnlySpan<byte> data, long seed) -> System.UInt128
+static Genbox.FastHash.GxHash.Gx2Hash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.GxHash.Gx2Hash128.ComputeIndex(ulong input, long seed) -> System.UInt128
+static Genbox.FastHash.GxHash.Gx2Hash128.IsSupported.get -> bool
+static Genbox.FastHash.GxHash.Gx2Hash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.GxHash.Gx2Hash32.ComputeHash(System.ReadOnlySpan<byte> data, long seed) -> uint
+static Genbox.FastHash.GxHash.Gx2Hash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.GxHash.Gx2Hash32.ComputeIndex(uint input, long seed) -> uint
+static Genbox.FastHash.GxHash.Gx2Hash32.IsSupported.get -> bool
+static Genbox.FastHash.GxHash.Gx2Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.GxHash.Gx2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, long seed) -> ulong
+static Genbox.FastHash.GxHash.Gx2Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.GxHash.Gx2Hash64.ComputeIndex(ulong input, long seed) -> ulong
+static Genbox.FastHash.GxHash.Gx2Hash64.IsSupported.get -> bool
+static Genbox.FastHash.HighwayHash.HighwayHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.HighwayHash.HighwayHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1, ulong seed2, ulong seed3, ulong seed4) -> ulong
+static Genbox.FastHash.HighwayHash.HighwayHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong[]! keys) -> ulong
+static Genbox.FastHash.HighwayHash.HighwayHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.HighwayHash.HighwayHash64.ComputeIndex(ulong input, ulong seed1, ulong seed2, ulong seed3, ulong seed4) -> ulong
+static Genbox.FastHash.HighwayHash.HighwayHash64.ComputeIndex(ulong input, ulong[]! keys) -> ulong
+static Genbox.FastHash.MarvinHash.MarvinHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.MarvinHash.MarvinHash32.ComputeHash(System.ReadOnlySpan<byte> data, uint seed1, uint seed2) -> uint
+static Genbox.FastHash.MarvinHash.MarvinHash32.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> uint
+static Genbox.FastHash.MarvinHash.MarvinHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.MarvinHash.MarvinHash32.ComputeIndex(uint input, uint seed1, uint seed2) -> uint
+static Genbox.FastHash.MarvinHash.MarvinHash32.ComputeIndex(uint input, ulong seed) -> uint
+static Genbox.FastHash.MarvinHash.MarvinHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.MarvinHash.MarvinHash64.ComputeHash(System.ReadOnlySpan<byte> data, uint seed1, uint seed2) -> ulong
+static Genbox.FastHash.MarvinHash.MarvinHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.MarvinHash.MarvinHash64.ComputeIndex(ulong input, uint seed1, uint seed2) -> ulong
+static Genbox.FastHash.MeowHash.MeowHash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.MeowHash.MeowHash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.MeowHash.MeowHash128.IsSupported.get -> bool
+static Genbox.FastHash.MeowHash.MeowHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.MeowHash.MeowHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.MeowHash.MeowHash64.IsSupported.get -> bool
+static Genbox.FastHash.MixFunctions.AA_xmxmx_Murmur_32(uint h) -> uint
+static Genbox.FastHash.MixFunctions.AA_xmxmx_Murmur_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.CW_xmxmx_LowBias_32(uint h) -> uint
+static Genbox.FastHash.MixFunctions.CW_xmxmxmx_Triple_32(uint h) -> uint
+static Genbox.FastHash.MixFunctions.DE_xmxmx_Degski_32(uint h) -> uint
+static Genbox.FastHash.MixFunctions.DE_xmxmx_Degski_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DL_xmxmx_Lea_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix01_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix02_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix03_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix04_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix05_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix06_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix07_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix08_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix09_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix10_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix11_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix12_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix13_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.DS_xmxmx_Mix14_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.EZ_xmx_FastHash_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.FP_xsxxmx_Fp64_32(uint h) -> uint
+static Genbox.FastHash.MixFunctions.GP_mxxmxxm_CityHash_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mrm_Depth7_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mxm_Depth8_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mxma_Depth11_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mxmx_Depth11_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mxmxm_Depth13_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mxmxmx_Depth15_64(ulong x) -> ulong
+static Genbox.FastHash.MixFunctions.JM_mxrmx_Depth14_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_xmrx_Depth12_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_xmx_Depth9_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_xmxmx_Mx2_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.JM_xmxmxmx_Mx3_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.PE_rrxrrmrrxrrxmx_rrxmrrxmsx0_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.PE_rrxrrxmxmx_rrmxmx_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.PE_rrxrrxmxxmxx_Nasam_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.PE_xmxmx_Moremur_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.PK_rlxrlx_Umash_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.TE_rlxrlmrlxrlx_AxMix_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.WF_amx_Wymix_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.WF_amxmx_Wymix_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.YC_xmx_XXH3_64(ulong h) -> ulong
+static Genbox.FastHash.MixFunctions.YC_xmxmx_XXH_32(uint h) -> uint
+static Genbox.FastHash.MixFunctions.YC_xmxmx_XXH_64(ulong h) -> ulong
+static Genbox.FastHash.MurmurHash.Murmur3Hash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.MurmurHash.Murmur3Hash128.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> System.UInt128
+static Genbox.FastHash.MurmurHash.Murmur3Hash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.MurmurHash.Murmur3Hash128.ComputeIndex(ulong input, uint seed) -> System.UInt128
+static Genbox.FastHash.MurmurHash.Murmur3Hash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.MurmurHash.Murmur3Hash32.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> uint
+static Genbox.FastHash.MurmurHash.Murmur3Hash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeHash(System.ReadOnlySpan<byte> data, Genbox.FastHash.PolyXorHash.PolyXorHashParams! parameters, ulong tweak = 0) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeHash(System.ReadOnlySpan<byte> data, System.UInt128 key, ulong tweak = 0) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeHashRaw(System.ReadOnlySpan<byte> data, Genbox.FastHash.PolyXorHash.PolyXorHashParams! parameters) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeHashRaw(System.ReadOnlySpan<byte> data, System.UInt128 key) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeIndex(ulong input, Genbox.FastHash.PolyXorHash.PolyXorHashParams! parameters, ulong tweak = 0) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeIndex(ulong input, System.UInt128 key, ulong tweak = 0) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeMac(System.ReadOnlySpan<byte> data, Genbox.FastHash.PolyXorHash.PolyXorHashParams! parameters, System.UInt128 nonce) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.ComputeMac(System.ReadOnlySpan<byte> data, System.UInt128 key, System.UInt128 nonce) -> System.UInt128
+static Genbox.FastHash.PolyXorHash.PolyXorHash128.IsSupported.get -> bool
+static Genbox.FastHash.PolyXorHash.PolyXorHashParams.FromEntropy(System.ReadOnlySpan<byte> entropy) -> Genbox.FastHash.PolyXorHash.PolyXorHashParams!
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, Genbox.FastHash.PolymurHash.PolymurHashParams! parameters) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, Genbox.FastHash.PolymurHash.PolymurHashParams! parameters, ulong tweak) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed, ulong tweak) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeIndex(ulong input, Genbox.FastHash.PolymurHash.PolymurHashParams! parameters) -> ulong
+static Genbox.FastHash.PolymurHash.Polymur2Hash64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.RapidHash.Rapid3Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed = 0, ulong[]? secret = null) -> ulong
+static Genbox.FastHash.RapidHash.Rapid3Hash64.ComputeIndex(ulong input, ulong seed = 0) -> ulong
+static Genbox.FastHash.RapidHash.Rapid3HashMicro64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed = 0, ulong[]? secret = null) -> ulong
+static Genbox.FastHash.RapidHash.Rapid3HashMicro64.ComputeIndex(ulong input, ulong seed = 0) -> ulong
+static Genbox.FastHash.RapidHash.Rapid3HashNano64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed = 0, ulong[]? secret = null) -> ulong
+static Genbox.FastHash.RapidHash.Rapid3HashNano64.ComputeIndex(ulong input, ulong seed = 0) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1, ulong seed2) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed1, ulong seed2, byte cRounds, byte dRounds) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeIndex(ulong input, ulong seed1) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeIndex(ulong input, ulong seed1, ulong seed2) -> ulong
+static Genbox.FastHash.SipHash.SipHash64.ComputeIndex(ulong input, ulong seed1, ulong seed2, byte cRounds, byte dRounds) -> ulong
+static Genbox.FastHash.SuperFastHash.SuperFastHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.SuperFastHash.SuperFastHash32.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> uint
+static Genbox.FastHash.SuperFastHash.SuperFastHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.SuperFastHash.SuperFastHash32.ComputeIndex(uint input, uint seed) -> uint
+static Genbox.FastHash.T1haHash.T1ha2Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.T1haHash.T1ha2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.T1haHash.T1ha2Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.T1haHash.T1ha2Hash64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.UInt128Extensions.GetHigh(this System.UInt128 value) -> ulong
+static Genbox.FastHash.UInt128Extensions.GetLow(this System.UInt128 value) -> ulong
+static Genbox.FastHash.UInt128Extensions.get_High(System.UInt128 value) -> ulong
+static Genbox.FastHash.UInt128Extensions.get_Low(System.UInt128 value) -> ulong
+static Genbox.FastHash.WyHash.Wy2Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.WyHash.Wy2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.WyHash.Wy2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed, ulong[]? secret) -> ulong
+static Genbox.FastHash.WyHash.Wy2Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong[]? secret) -> ulong
+static Genbox.FastHash.WyHash.Wy2Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.WyHash.Wy3Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.WyHash.Wy3Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.WyHash.Wy3Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed, ulong[]? secret) -> ulong
+static Genbox.FastHash.WyHash.Wy3Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong[]? secret) -> ulong
+static Genbox.FastHash.WyHash.Wy3Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.WyHash.Wy4Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.WyHash.Wy4Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.WyHash.Wy4Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed, ulong[]? secret) -> ulong
+static Genbox.FastHash.WyHash.Wy4Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong[]? secret) -> ulong
+static Genbox.FastHash.WyHash.Wy4Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.WyHash.Wy4Hash64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.XxHash.Xx3Hash128.ComputeHash(System.ReadOnlySpan<byte> data) -> System.UInt128
+static Genbox.FastHash.XxHash.Xx3Hash128.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> System.UInt128
+static Genbox.FastHash.XxHash.Xx3Hash128.ComputeIndex(ulong input) -> System.UInt128
+static Genbox.FastHash.XxHash.Xx3Hash128.ComputeIndex(ulong input, ulong seed) -> System.UInt128
+static Genbox.FastHash.XxHash.Xx3Hash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.XxHash.Xx3Hash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.XxHash.Xx3Hash64.ComputeIndex(ulong input) -> ulong
+static Genbox.FastHash.XxHash.Xx3Hash64.ComputeIndex(ulong input, ulong seed) -> ulong
+static Genbox.FastHash.XxHash.XxHash32.ComputeHash(System.ReadOnlySpan<byte> data) -> uint
+static Genbox.FastHash.XxHash.XxHash32.ComputeHash(System.ReadOnlySpan<byte> data, uint seed) -> uint
+static Genbox.FastHash.XxHash.XxHash32.ComputeIndex(uint input) -> uint
+static Genbox.FastHash.XxHash.XxHash64.ComputeHash(System.ReadOnlySpan<byte> data) -> ulong
+static Genbox.FastHash.XxHash.XxHash64.ComputeHash(System.ReadOnlySpan<byte> data, ulong seed) -> ulong
+static Genbox.FastHash.XxHash.XxHash64.ComputeIndex(ulong input) -> ulong

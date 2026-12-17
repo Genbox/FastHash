@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Example">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

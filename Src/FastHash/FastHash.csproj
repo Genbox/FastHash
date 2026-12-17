@@ -1,23 +1,33 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <Import Project="../../Imports/Library.props" />
+<Project Sdk="Genbox.Sdk.Library">
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.1;net8.0;net10.0</TargetFrameworks>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Hash functions rely on wraparound arithmetic, and Debug builds are checked by default. -->
     <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <!-- SkipLocalsInit requires unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The net assets forward System.UInt128 to the runtime type, which has more members than the netstandard stand-in. -->
+    <EnableStrictModeForCompatibleFrameworksInPackage>false</EnableStrictModeForCompatibleFrameworksInPackage>
     <!-- The ported algorithms keep their upstream licences; THIRD-PARTY-NOTICES.txt lists them per folder.
          SuperFastHash uses the Paul Hsieh derivative license, which has no SPDX id, so only the packed notices cover it. -->
     <PackageLicenseExpression>MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND Zlib AND Unlicense</PackageLicenseExpression>
+    <Description>High-performance, zero-allocation non-cryptographic hash functions for .NET.</Description>
+    <PackageTags>hash;hashing;non-cryptographic;performance</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
+    <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="..\..\LICENSE.txt" Pack="true" PackagePath="" Visible="false" />
-    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" Visible="false" />
+    <!-- The netstandard asset declares the System.UInt128 stand-in, so its API differs from the net assets. -->
+    <AdditionalFiles Include="PublicAPI/$(TargetFramework)/PublicAPI.*.txt" />
+    <None Include="../../LICENSE.txt" Pack="true" PackagePath="" Visible="false" />
+    <None Include="../../THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" Visible="false" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
-    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,53 @@
+name: NuGet publish
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release packages
+    uses: ./.github/workflows/ci.yml
+    with:
+      release: true
+
+  publish:
+    name: Publish validated packages
+    needs: validate
+    runs-on: ${{ fromJSON(vars.CI_RUNNERS || '["ubuntu-latest"]')[0] }}
+    # The NuGet.org trusted publishing policy names this environment, which allows only version tags to deploy.
+    environment: nuget
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the publish action and global.json
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: ${{ vars.CI_LFS == 'true' }}
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: Genbox/.github/.github/actions/setup-dotnet@11645dedffc72f0e08293fa504d431519f6e321f # 0.1.0
+        with:
+          dotnet-versions: ${{ vars.CI_DOTNET_VERSIONS }}
+
+      - name: Download validated packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nuget-packages
+          path: artifacts/ci/packages
+
+      - name: Publish packages and symbols
+        uses: Genbox/.github/.github/actions/publish-nuget@11645dedffc72f0e08293fa504d431519f6e321f # 0.1.0
+        with:
+          user: ${{ vars.NUGET_USER || github.repository_owner }}
