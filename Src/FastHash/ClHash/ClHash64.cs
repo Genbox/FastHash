@@ -1,12 +1,12 @@
-#if NET8_0_OR_GREATER
-
 // C# port of simdhash/clhash 1.0.0 (fd0331c) by Daniel Lemire and Owen Kaser.
 // Distributed under the Apache License 2.0; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Diagnostics.CodeAnalysis;
+#if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
+#endif
 using static Genbox.FastHash.ClHash.ClHashConstants;
 
 namespace Genbox.FastHash.ClHash;
@@ -17,7 +17,12 @@ public static class ClHash64
     private static readonly ulong[] _defaultKey = CreateKey(DefaultSeed1, DefaultSeed2);
 
     /// <summary>Gets whether the required CPU intrinsics are available.</summary>
-    public static bool IsSupported => Pclmulqdq.IsSupported && Sse2.IsSupported && Ssse3.IsSupported;
+    public static bool IsSupported =>
+#if NET8_0_OR_GREATER
+        Pclmulqdq.IsSupported && Sse2.IsSupported && Ssse3.IsSupported;
+#else
+        false;
+#endif
 
     /// <summary>Creates a CLHash key from two seeds.</summary>
     /// <param name="seed1">The first key seed.</param>
@@ -44,7 +49,9 @@ public static class ClHash64
     /// <param name="seed2">The second key seed.</param>
     /// <returns>The 64-bit hash.</returns>
     /// <exception cref="PlatformNotSupportedException">Required CPU intrinsics are unavailable.</exception>
+#if NET8_0_OR_GREATER
     [SkipLocalsInit]
+#endif
     public static ulong ComputeHash(ReadOnlySpan<byte> data, ulong seed1, ulong seed2)
     {
         // CreateKey writes every word before the key is read.
@@ -62,6 +69,7 @@ public static class ClHash64
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeHash(ReadOnlySpan<byte> data, ReadOnlySpan<ulong> key)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("CLHash requires PCLMULQDQ, SSE2, and SSSE3 intrinsics.");
 
@@ -71,6 +79,9 @@ public static class ClHash64
             return ComputeHashCoreAvx2(data, key);
 #endif
         return ComputeHashCore(data, key);
+#else
+        throw new PlatformNotSupportedException("CLHash requires PCLMULQDQ, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 
     internal static void ValidateKey(ReadOnlySpan<ulong> key)
@@ -87,6 +98,7 @@ public static class ClHash64
             throw new ArgumentException("CLHash keys must have a non-zero, non-degenerate polynomial multiplier.", paramName);
     }
 
+#if NET8_0_OR_GREATER
 #if NET10_0_OR_GREATER
     [MethodImpl(MethodImplOptions.NoInlining)]
 #endif
@@ -283,6 +295,8 @@ public static class ClHash64
         return Unsafe.ReadUnaligned<Vector128<byte>>(ref Unsafe.Add(ref src, offset));
     }
 
+#endif
+
     internal static void CreateKey(ulong seed1, ulong seed2, Span<ulong> key)
     {
         ValidateSeeds(seed1, seed2);
@@ -330,6 +344,7 @@ public static class ClHash64
         return part2 + s0;
     }
 
+#if NET8_0_OR_GREATER
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static Vector128<byte> LeftShift1(Vector128<byte> value)
     {
@@ -524,5 +539,5 @@ public static class ClHash64
         return Sse2.Xor(sum.GetLower().AsByte(), sum.GetUpper().AsByte());
     }
 #endif
-}
 #endif
+}

@@ -1,11 +1,11 @@
-#if NET8_0_OR_GREATER
-
 // C# port of cmuratori/meow_hash 0.5/calico (b080caa). (C) Copyright 2018 Molly Rocket, Inc.
 // Distributed under the zlib license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+#if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
+#endif
 
 namespace Genbox.FastHash.MeowHash;
 
@@ -13,7 +13,12 @@ namespace Genbox.FastHash.MeowHash;
 public static class MeowHash128
 {
     /// <summary>Gets whether the required AES, SSE, SSE2, and SSSE3 intrinsics are supported.</summary>
-    public static bool IsSupported => Aes.IsSupported && Sse.IsSupported && Sse2.IsSupported && Ssse3.IsSupported;
+    public static bool IsSupported =>
+#if NET8_0_OR_GREATER
+        Aes.IsSupported && Sse.IsSupported && Sse2.IsSupported && Ssse3.IsSupported;
+#else
+        false;
+#endif
 
     /// <summary>Computes the hash of a 64-bit value.</summary>
     /// <param name="input">The value to hash.</param>
@@ -22,11 +27,15 @@ public static class MeowHash128
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static UInt128 ComputeIndex(ulong input)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("MeowHash requires AES, SSE, SSE2, and SSSE3 intrinsics.");
 
         Vector128<byte> res = HashLen8(input);
         return Unsafe.As<Vector128<byte>, UInt128>(ref res);
+#else
+        throw new PlatformNotSupportedException("MeowHash requires AES, SSE, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 
     /// <summary>Computes the hash of a byte sequence.</summary>
@@ -35,10 +44,15 @@ public static class MeowHash128
     /// <exception cref="PlatformNotSupportedException">The required hardware intrinsics are unavailable.</exception>
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data)
     {
+#if NET8_0_OR_GREATER
         Vector128<byte> res = ComputeHashVector(data);
         return Unsafe.As<Vector128<byte>, UInt128>(ref res);
+#else
+        throw new PlatformNotSupportedException("MeowHash requires AES, SSE, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 
+#if NET8_0_OR_GREATER
     internal static Vector128<byte> ComputeHashVector(ReadOnlySpan<byte> data)
     {
         if (!IsSupported)
@@ -249,5 +263,5 @@ public static class MeowHash128
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static void palignr(ref Vector128<byte> A, Vector128<byte> B, byte i) => A = Ssse3.AlignRight(A, B, i);
-}
 #endif
+}

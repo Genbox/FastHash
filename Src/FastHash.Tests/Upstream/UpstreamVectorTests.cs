@@ -20,8 +20,6 @@ using Genbox.FastHash.SuperFastHash;
 using Genbox.FastHash.T1haHash;
 using Genbox.FastHash.WyHash;
 using Genbox.FastHash.XxHash;
-using ArmAes = System.Runtime.Intrinsics.Arm.Aes;
-using X86Aes = System.Runtime.Intrinsics.X86.Aes;
 
 namespace Genbox.FastHash.Tests.Upstream;
 
@@ -65,9 +63,9 @@ public class UpstreamVectorTests
         ["Fnv1aHash64"] = H64(static (d, _) => Fnv1aHash64.ComputeHash(d)),
         ["FoldHash64"] = H64(static (d, v) => FoldHash64.ComputeHash(d, v.Seed1)),
         ["FoldHashQuality64"] = H64(static (d, v) => FoldHashQuality64.ComputeHash(d, v.Seed1)),
-        ["Gx2Hash32"] = H32(static (d, v) => Gx2Hash32.ComputeHash(d, unchecked((long)v.Seed1)), HasAes),
-        ["Gx2Hash64"] = H64(static (d, v) => Gx2Hash64.ComputeHash(d, unchecked((long)v.Seed1)), HasAes),
-        ["Gx2Hash128"] = H128(static (d, v) => Gx2Hash128.ComputeHash(d, unchecked((long)v.Seed1)), HasAes),
+        ["Gx2Hash32"] = H32(static (d, v) => Gx2Hash32.ComputeHash(d, unchecked((long)v.Seed1)), static () => Gx2Hash32.IsSupported),
+        ["Gx2Hash64"] = H64(static (d, v) => Gx2Hash64.ComputeHash(d, unchecked((long)v.Seed1)), static () => Gx2Hash64.IsSupported),
+        ["Gx2Hash128"] = H128(static (d, v) => Gx2Hash128.ComputeHash(d, unchecked((long)v.Seed1)), static () => Gx2Hash128.IsSupported),
         ["HighwayHash64"] = H64(static (d, v) => HighwayHash64.ComputeHash(d, v.Seed1, v.Seed2, v.Seed3, v.Seed4)),
         ["MarvinHash32"] = H32(static (d, v) => MarvinHash32.ComputeHash(d, v.Seed1)),
         ["MeowHash64"] = H64(static (d, _) => MeowHash64.ComputeHash(d), static () => MeowHash64.IsSupported),
@@ -131,8 +129,6 @@ public class UpstreamVectorTests
         r[0] = h.Low;
         r[1] = h.High;
     }, isSupported);
-
-    private static bool HasAes() => X86Aes.IsSupported || ArmAes.IsSupported;
 
     private static string Hex(params ulong[] words) => "[" + string.Join(", ", words.Select(static w => "0x" + w.ToString("x", CultureInfo.InvariantCulture))) + "]";
 

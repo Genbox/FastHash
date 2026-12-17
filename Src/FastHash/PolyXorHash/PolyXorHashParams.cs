@@ -1,17 +1,17 @@
-#if NET10_0_OR_GREATER
-
 // C# port of orlp/polyxor 0.1.0 (3123eb6). Copyright (c) 2026 Orson Peters.
 // Distributed under the zlib license; see LICENSE.txt in this directory.
+using System.Security.Cryptography;
+#if NET8_0_OR_GREATER
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Buffers.Binary;
 using System.Numerics;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
-using System.Security.Cryptography;
 using X86Aes = System.Runtime.Intrinsics.X86.Aes;
 using ArmAes = System.Runtime.Intrinsics.Arm.Aes;
 using Aes = System.Security.Cryptography.Aes;
+#endif
 
 namespace Genbox.FastHash.PolyXorHash;
 
@@ -21,6 +21,7 @@ public sealed class PolyXorHashParams
     /// <summary>The number of uniformly random bytes needed to initialize the parameters.</summary>
     public const int EntropyNeeded = 4160;
 
+#if NET8_0_OR_GREATER
     internal readonly byte[] BlockKey;
     internal readonly Vector128<ulong> PolyZ;
     internal readonly Vector128<ulong> PolyU;
@@ -31,12 +32,14 @@ public sealed class PolyXorHashParams
     internal readonly Vector128<ulong> IndexMultipliers;
     private readonly bool _hasAesKey;
     private readonly Vector128<byte>[]? _roundKeys;
+#endif
 
     /// <summary>Expands a 128-bit key using upstream's AES-128 counter construction.</summary>
     /// <param name="key">The key, encoded as little-endian low and high words.</param>
     /// <exception cref="CryptographicException">AES key expansion failed.</exception>
     public PolyXorHashParams(UInt128 key)
     {
+#if NET8_0_OR_GREATER
         _hasAesKey = true;
         Span<byte> entropy = stackalloc byte[64];
         Span<byte> keyBytes = stackalloc byte[16];
@@ -66,8 +69,12 @@ public sealed class PolyXorHashParams
         PolyY = Load(entropy[32..]);
         AvalancheMul = Nonzero(Load(entropy[48..]));
         PolyXorHash128.PrepareIndex(this, out IndexH0, out IndexH1, out IndexMultipliers);
+#else
+        throw new PlatformNotSupportedException(PolyXorHash128.UnsupportedMessage);
+#endif
     }
 
+#if NET8_0_OR_GREATER
     private static void FillCounters(Span<byte> destination, ulong first)
     {
         ref byte start = ref MemoryMarshal.GetReference(destination);
@@ -102,17 +109,27 @@ public sealed class PolyXorHashParams
         PolyXorHash128.PrepareIndex(this, out IndexH0, out IndexH1, out IndexMultipliers);
     }
 
+#endif
+
     /// <summary>Creates parameters from uniformly random bytes. These parameters cannot produce MACs.</summary>
     /// <param name="entropy">At least <see cref="EntropyNeeded"/> bytes; extra bytes are ignored.</param>
     /// <returns>The expanded parameters.</returns>
     /// <exception cref="ArgumentException"><paramref name="entropy" /> contains fewer than <see cref="EntropyNeeded" /> bytes.</exception>
-    public static PolyXorHashParams FromEntropy(ReadOnlySpan<byte> entropy) => new PolyXorHashParams(entropy);
+    public static PolyXorHashParams FromEntropy(ReadOnlySpan<byte> entropy)
+    {
+#if NET8_0_OR_GREATER
+        return new PolyXorHashParams(entropy);
+#else
+        throw new PlatformNotSupportedException(PolyXorHash128.UnsupportedMessage);
+#endif
+    }
 
     /// <summary>Starts a new streaming hash using these parameters.</summary>
     /// <returns>A reusable streaming hasher.</returns>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     public PolyXorHasher CreateHasher() => new PolyXorHasher(this);
 
+#if NET8_0_OR_GREATER
     internal UInt128 Mac(Vector128<ulong> raw, UInt128 nonce)
     {
         if (!_hasAesKey)
@@ -214,5 +231,5 @@ public sealed class PolyXorHashParams
         key ^= Sse2.ShiftLeftLogical128BitLane(key, 8);
         return key ^ Sse2.Shuffle(assist.AsUInt32(), 0xff).AsByte();
     }
-}
 #endif
+}

@@ -1,4 +1,3 @@
-#if NET8_0_OR_GREATER
 using System.Globalization;
 using Genbox.FastHash.MeowHash;
 
@@ -54,4 +53,3 @@ public class MeowHashTests
 
     private readonly record struct Vector(byte[] Data, string Expected);
 }
-#endif

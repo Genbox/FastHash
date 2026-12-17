@@ -1,4 +1,3 @@
-using System.Runtime.Intrinsics.Arm;
 using Genbox.FastHash.AbslHash;
 using Genbox.FastHash.AesniHash;
 using Genbox.FastHash.CityHash;
@@ -21,7 +20,6 @@ using Genbox.FastHash.SuperFastHash;
 using Genbox.FastHash.T1haHash;
 using Genbox.FastHash.WyHash;
 using Genbox.FastHash.XxHash;
-using Aes = System.Runtime.Intrinsics.X86.Aes;
 
 namespace Genbox.FastHash.TestShared;
 
@@ -155,9 +153,7 @@ public static class AlgorithmCatalog
         nameof(AesniHash64) or nameof(AesniHash128) => AesniHash128.IsSupported,
         nameof(CityHashCrc128) or nameof(CityHashCrc256) => CityHashCrc256.IsSupported,
         nameof(ClHash64) => ClHash64.IsSupported,
-        nameof(Gx2Hash32) or nameof(Gx2Hash64) or nameof(Gx2Hash128) =>
-            Aes.IsSupported ||
-            (System.Runtime.Intrinsics.Arm.Aes.IsSupported && AdvSimd.IsSupported),
+        nameof(Gx2Hash32) or nameof(Gx2Hash64) or nameof(Gx2Hash128) => Gx2Hash128.IsSupported,
         nameof(MeowHash64) or nameof(MeowHash128) => MeowHash128.IsSupported,
         nameof(PolyXorHash128) => PolyXorHash128.IsSupported,
         _ => true

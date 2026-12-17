@@ -13,9 +13,13 @@ namespace Genbox.FastHash.GxHash;
 
 internal static class Gx2HashShared
 {
-    private const string UnsupportedMessage = "Gx2Hash requires AES intrinsics and AdvSimd on ARM.";
     private const int VECTOR_SIZE = 16;
     private const int UNROLL_FACTOR = 8;
+
+    internal const string UnsupportedMessage = "Gx2Hash requires AES intrinsics and AdvSimd on ARM.";
+
+    // Mirrors the guards in AesEncrypt and AesEncryptLast: the hash throws exactly when neither is available.
+    internal static bool IsSupported => ArmAes.IsSupported || X86Aes.IsSupported;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Vector128<byte> Compute(ReadOnlySpan<byte> bytes, long seed = 0) => Finalize(AesEncrypt(Compress(bytes), CreateSeed(seed)));

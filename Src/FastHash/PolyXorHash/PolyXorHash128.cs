@@ -1,8 +1,7 @@
-#if NET10_0_OR_GREATER
-
 // C# port of orlp/polyxor 0.1.0 (3123eb6). Copyright (c) 2026 Orson Peters.
 // Distributed under the zlib license; see LICENSE.txt in this directory.
 using System.Runtime.CompilerServices;
+#if NET8_0_OR_GREATER
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Diagnostics;
@@ -11,6 +10,7 @@ using System.Runtime.Intrinsics.Arm;
 using System.Runtime.Intrinsics.X86;
 using Genbox.FastHash.Misc;
 using ArmAes = System.Runtime.Intrinsics.Arm.Aes;
+#endif
 
 namespace Genbox.FastHash.PolyXorHash;
 
@@ -18,20 +18,36 @@ namespace Genbox.FastHash.PolyXorHash;
 /// <remarks>Raw and avalanched hashes do not hide the key. Use MAC output when authentication is required.</remarks>
 public static class PolyXorHash128
 {
-    /// <summary>Gets whether hardware carryless multiplication is available.</summary>
-    public static bool IsSupported => Pclmulqdq.IsSupported || (AdvSimd.Arm64.IsSupported && ArmAes.IsSupported);
+    internal const string UnsupportedMessage = "PolyXOR requires x86 PCLMULQDQ or ARM64 PMULL hardware support.";
 
+    /// <summary>Gets whether hardware carryless multiplication is available.</summary>
+    public static bool IsSupported =>
+#if NET8_0_OR_GREATER
+        Pclmulqdq.IsSupported || (AdvSimd.Arm64.IsSupported && ArmAes.IsSupported);
+#else
+        false;
+#endif
+
+#if NET8_0_OR_GREATER
     private static class DefaultParameters
     {
         internal static readonly PolyXorHashParams Value = new PolyXorHashParams(default(UInt128));
     }
+#endif
 
     /// <summary>Computes an avalanched hash using the fixed all-zero key.</summary>
     /// <param name="data">The bytes to hash.</param>
     /// <returns>The 128-bit hash.</returns>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static UInt128 ComputeHash(ReadOnlySpan<byte> data) => ComputeHash(data, DefaultParameters.Value);
+    public static UInt128 ComputeHash(ReadOnlySpan<byte> data)
+    {
+#if NET8_0_OR_GREATER
+        return ComputeHash(data, DefaultParameters.Value);
+#else
+        throw new PlatformNotSupportedException(UnsupportedMessage);
+#endif
+    }
 
     /// <summary>Computes an avalanched hash using parameters derived from a key.</summary>
     /// <param name="data">The bytes to hash.</param>
@@ -50,7 +66,14 @@ public static class PolyXorHash128
     /// <returns>The 128-bit hash.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="parameters" /> is <see langword="null" />.</exception>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
-    public static UInt128 ComputeHash(ReadOnlySpan<byte> data, PolyXorHashParams parameters, ulong tweak = 0) => PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(ComputeRaw(data, parameters), parameters, tweak));
+    public static UInt128 ComputeHash(ReadOnlySpan<byte> data, PolyXorHashParams parameters, ulong tweak = 0)
+    {
+#if NET8_0_OR_GREATER
+        return PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(ComputeRaw(data, parameters), parameters, tweak));
+#else
+        throw new PlatformNotSupportedException(UnsupportedMessage);
+#endif
+    }
 
     /// <summary>Computes the raw universal hash without avalanching or blinding.</summary>
     /// <param name="data">The bytes to hash.</param>
@@ -58,7 +81,14 @@ public static class PolyXorHash128
     /// <returns>The raw 128-bit hash.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="parameters" /> is <see langword="null" />.</exception>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
-    public static UInt128 ComputeHashRaw(ReadOnlySpan<byte> data, PolyXorHashParams parameters) => PolyXorHash128.ToUInt128(ComputeRaw(data, parameters));
+    public static UInt128 ComputeHashRaw(ReadOnlySpan<byte> data, PolyXorHashParams parameters)
+    {
+#if NET8_0_OR_GREATER
+        return PolyXorHash128.ToUInt128(ComputeRaw(data, parameters));
+#else
+        throw new PlatformNotSupportedException(UnsupportedMessage);
+#endif
+    }
 
     /// <summary>Computes the raw universal hash using parameters derived from a key.</summary>
     /// <param name="data">The bytes to hash.</param>
@@ -79,8 +109,12 @@ public static class PolyXorHash128
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication or AES intrinsics are unavailable.</exception>
     public static UInt128 ComputeMac(ReadOnlySpan<byte> data, PolyXorHashParams parameters, UInt128 nonce)
     {
+#if NET8_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(parameters);
         return parameters.Mac(ComputeRaw(data, parameters), nonce);
+#else
+        throw new PlatformNotSupportedException(UnsupportedMessage);
+#endif
     }
 
     /// <summary>Computes a nonce-based authentication tag using parameters derived from a key.</summary>
@@ -98,7 +132,14 @@ public static class PolyXorHash128
     /// <returns>The avalanched hash.</returns>
     /// <exception cref="PlatformNotSupportedException">Required carryless multiplication intrinsics are unavailable.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static UInt128 ComputeIndex(ulong input) => ComputeIndex(input, DefaultParameters.Value);
+    public static UInt128 ComputeIndex(ulong input)
+    {
+#if NET8_0_OR_GREATER
+        return ComputeIndex(input, DefaultParameters.Value);
+#else
+        throw new PlatformNotSupportedException(UnsupportedMessage);
+#endif
+    }
 
     /// <summary>Hashes a 64-bit integer using parameters derived from a key.</summary>
     /// <param name="input">The integer encoded in little-endian order.</param>
@@ -120,12 +161,17 @@ public static class PolyXorHash128
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static UInt128 ComputeIndex(ulong input, PolyXorHashParams parameters, ulong tweak = 0)
     {
+#if NET8_0_OR_GREATER
         ArgumentNullException.ThrowIfNull(parameters);
         PolyXorHash128.RequireSupported();
         Vector128<ulong> raw = PolyXorHash128.HashIndexRaw(input, parameters);
         return PolyXorHash128.ToUInt128(PolyXorHash128.Avalanche(raw, parameters, tweak));
+#else
+        throw new PlatformNotSupportedException(UnsupportedMessage);
+#endif
     }
 
+#if NET8_0_OR_GREATER
     private static Vector128<ulong> ComputeRaw(ReadOnlySpan<byte> data, PolyXorHashParams parameters)
     {
         ArgumentNullException.ThrowIfNull(parameters);
@@ -147,7 +193,7 @@ public static class PolyXorHash128
     internal static void RequireSupported()
     {
         if (!IsSupported)
-            throw new PlatformNotSupportedException("PolyXOR requires x86 PCLMULQDQ or ARM64 PMULL hardware support.");
+            throw new PlatformNotSupportedException(UnsupportedMessage);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -310,12 +356,16 @@ public static class PolyXorHash128
 
     internal static void HashBlocks(ReadOnlySpan<byte> data, PolyXorHashParams parameters, ref Vector128<ulong> accum)
     {
+#if NET10_0_OR_GREATER
         if (Avx512F.IsSupported && Avx512F.VL.IsSupported && Pclmulqdq.V512.IsSupported)
             X86.Hash512(data, parameters, ref accum);
         else if (Avx2.IsSupported && Pclmulqdq.V256.IsSupported)
             X86.Hash256(data, parameters, ref accum);
         else
             Hash128(data, parameters, ref accum);
+#else
+        Hash128(data, parameters, ref accum);
+#endif
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -543,5 +593,5 @@ public static class PolyXorHash128
         private static Vector256<ulong> Product256(Vector256<ulong> a, Vector256<ulong> b) => Pclmulqdq.V256.CarrylessMultiply(a, b, 0x00) ^ Pclmulqdq.V256.CarrylessMultiply(a, b, 0x11);
     }
 #endif
-}
 #endif
+}

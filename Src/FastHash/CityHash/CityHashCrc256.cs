@@ -1,10 +1,10 @@
-#if NET8_0_OR_GREATER
-
 // C# port of google/cityhash 1.1.1 (4726e30). Copyright (c) 2011 Google, Inc.
 // Distributed under the MIT license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+#if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics.X86;
+#endif
 using static Genbox.FastHash.CityHash.CityHashConstants;
 using static Genbox.FastHash.CityHash.CityHash64;
 
@@ -14,7 +14,12 @@ namespace Genbox.FastHash.CityHash;
 public static class CityHashCrc256
 {
     /// <summary>Gets whether the required CPU intrinsics are available.</summary>
-    public static bool IsSupported => Sse42.X64.IsSupported;
+    public static bool IsSupported =>
+#if NET8_0_OR_GREATER
+        Sse42.X64.IsSupported;
+#else
+        false;
+#endif
 
     /// <summary>Computes the hash of data into a four-word result.</summary>
     /// <param name="data">The data to hash.</param>
@@ -23,6 +28,7 @@ public static class CityHashCrc256
     /// <exception cref="PlatformNotSupportedException">Required CPU intrinsics are unavailable.</exception>
     public static void ComputeHash(ReadOnlySpan<byte> data, Span<ulong> result)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
 
@@ -30,8 +36,12 @@ public static class CityHashCrc256
             throw new ArgumentException("The result span must contain at least four ulong values.", nameof(result));
 
         ComputeHashCore(data, result);
+#else
+        throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
+#endif
     }
 
+#if NET8_0_OR_GREATER
     internal static void ComputeHashCore(ReadOnlySpan<byte> data, Span<ulong> result)
     {
         uint length = (uint)data.Length;
@@ -166,5 +176,5 @@ public static class CityHashCrc256
 
         CityHashCrc256Long(buffer, 240, ~length, result);
     }
-}
 #endif
+}

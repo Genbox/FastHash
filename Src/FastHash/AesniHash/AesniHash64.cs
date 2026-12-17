@@ -1,9 +1,9 @@
-#if NET8_0_OR_GREATER
-
 // C# port of AESNI_Hash from PeterRK/PageBloomFilter (src/aesni-hash.h, ae11846). Copyright (c) 2023, Ruan Kunliang.
 // Distributed under the BSD 3-Clause license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
+#if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
+#endif
 
 namespace Genbox.FastHash.AesniHash;
 
@@ -28,11 +28,15 @@ public static class AesniHash64
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeIndex(ulong input, uint seed)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
 
         Vector128<byte> res = AesniHash128.Hash128Len8(input, seed);
         return Unsafe.As<Vector128<byte>, ulong>(ref res);
+#else
+        throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 
     /// <summary>Computes the hash of data with the default seed.</summary>
@@ -49,6 +53,7 @@ public static class AesniHash64
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ulong ComputeHash(ReadOnlySpan<byte> data, uint seed)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
 
@@ -57,6 +62,8 @@ public static class AesniHash64
 
         Vector128<byte> res = AesniHash128.Hash128(data, seed);
         return Unsafe.As<Vector128<byte>, ulong>(ref res);
+#else
+        throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 }
-#endif

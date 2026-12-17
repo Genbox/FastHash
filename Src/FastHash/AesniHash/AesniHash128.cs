@@ -1,12 +1,12 @@
-#if NET8_0_OR_GREATER
-
 // C# port of AESNI_Hash from PeterRK/PageBloomFilter (src/aesni-hash.h, ae11846). Copyright (c) 2023, Ruan Kunliang.
 // Distributed under the BSD 3-Clause license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Diagnostics.CodeAnalysis;
+#if NET8_0_OR_GREATER
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
+#endif
 
 namespace Genbox.FastHash.AesniHash;
 
@@ -14,7 +14,12 @@ namespace Genbox.FastHash.AesniHash;
 public static class AesniHash128
 {
     /// <summary>Gets whether the required CPU intrinsics are available.</summary>
-    public static bool IsSupported => Aes.IsSupported && Sse2.IsSupported && Ssse3.IsSupported;
+    public static bool IsSupported =>
+#if NET8_0_OR_GREATER
+        Aes.IsSupported && Sse2.IsSupported && Ssse3.IsSupported;
+#else
+        false;
+#endif
 
     /// <summary>Computes the hash of a 64-bit value with the default seed.</summary>
     /// <param name="input">The value to hash.</param>
@@ -31,11 +36,15 @@ public static class AesniHash128
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static UInt128 ComputeIndex(ulong input, uint seed)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
 
         Vector128<byte> res = Hash128Len8(input, seed);
         return Unsafe.As<Vector128<byte>, UInt128>(ref res);
+#else
+        throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 
     /// <summary>Computes the hash of data with the default seed.</summary>
@@ -51,13 +60,18 @@ public static class AesniHash128
     /// <exception cref="PlatformNotSupportedException">Required CPU intrinsics are unavailable.</exception>
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data, uint seed)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
 
         Vector128<byte> res = Hash128(data, seed);
         return Unsafe.As<Vector128<byte>, UInt128>(ref res);
+#else
+        throw new PlatformNotSupportedException("AesniHash requires AES, SSE2, and SSSE3 intrinsics.");
+#endif
     }
 
+#if NET8_0_OR_GREATER
     [SuppressMessage("Major Code Smell", "S907:\"goto\" statement should not be used")]
     internal static Vector128<byte> Hash128(ReadOnlySpan<byte> data, uint seed = 0)
     {
@@ -219,5 +233,5 @@ public static class AesniHash128
         b = Ssse3.Shuffle(Aes.Decrypt(b, m), s);
         return Aes.Encrypt(a, b);
     }
-}
 #endif
+}

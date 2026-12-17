@@ -1,5 +1,3 @@
-#if NET8_0_OR_GREATER
-
 // C# port of google/cityhash 1.1.1 (4726e30). Copyright (c) 2011 Google, Inc.
 // Distributed under the MIT license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Runtime.CompilerServices;
@@ -21,10 +19,14 @@ public static class CityHashCrc128
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static UInt128 ComputeIndex(ulong input)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
 
         return CityHash128.ComputeIndex(input);
+#else
+        throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
+#endif
     }
 
     /// <summary>Computes the hash of data with the default seed.</summary>
@@ -33,6 +35,7 @@ public static class CityHashCrc128
     /// <exception cref="PlatformNotSupportedException">Required CPU intrinsics are unavailable.</exception>
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
 
@@ -42,6 +45,9 @@ public static class CityHashCrc128
         Span<ulong> result = stackalloc ulong[4];
         CityHashCrc256.ComputeHashCore(data, result);
         return new UInt128(result[3], result[2]);
+#else
+        throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
+#endif
     }
 
     /// <summary>Computes the hash of data with a seed.</summary>
@@ -51,6 +57,7 @@ public static class CityHashCrc128
     /// <exception cref="PlatformNotSupportedException">Required CPU intrinsics are unavailable.</exception>
     public static UInt128 ComputeHash(ReadOnlySpan<byte> data, UInt128 seed)
     {
+#if NET8_0_OR_GREATER
         if (!IsSupported)
             throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
 
@@ -62,6 +69,8 @@ public static class CityHashCrc128
         ulong u = seed.High + result[0];
         ulong v = seed.Low + result[1];
         return new UInt128(HashLen16(RotateRight(v, 32), (u * K0) + result[3]), HashLen16(u, v + result[2]));
+#else
+        throw new PlatformNotSupportedException("CityHashCrc requires SSE4.2 x64 intrinsics.");
+#endif
     }
 }
-#endif

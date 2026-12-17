@@ -1,4 +1,3 @@
-#if NET8_0_OR_GREATER
 using Genbox.FastHash.ClHash;
 
 namespace Genbox.FastHash.Tests.Single;
@@ -247,4 +246,3 @@ public class ClHashTests
 
     private readonly record struct Vector(ulong Seed1, ulong Seed2, byte[]? Data, int Length, ulong Expected);
 }
-#endif
