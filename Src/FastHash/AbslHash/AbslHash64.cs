@@ -112,7 +112,7 @@ public static class AbslHash64
 
         while (len >= PiecewiseChunkSize)
         {
-            state = LowLevelHashLenGt32(state, data[..PiecewiseChunkSize], PiecewiseChunkSize);
+            state = LowLevelHashLenGt32(state, data.Slice(0, PiecewiseChunkSize), PiecewiseChunkSize);
             data = data.Slice(PiecewiseChunkSize);
             len -= PiecewiseChunkSize;
         }

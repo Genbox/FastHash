@@ -8,7 +8,7 @@ using System.Runtime.Intrinsics;
 namespace Genbox.FastHash.PolyXorHash;
 
 /// <summary>A reusable streaming PolyXOR128 state. Instances are not thread-safe.</summary>
-[SuppressMessage("Minor Code Smell", "S2325:Methods and properties that don't access instance data should be static", Justification = "Public instance API; the netstandard2.1 stubs only throw.")]
+[SuppressMessage("Minor Code Smell", "S2325:Methods and properties that don't access instance data should be static", Justification = "Public instance API; the netstandard stubs only throw.")]
 public sealed class PolyXorHasher
 {
 #if NET8_0_OR_GREATER

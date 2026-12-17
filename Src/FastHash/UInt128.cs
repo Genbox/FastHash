@@ -1,5 +1,5 @@
 #if NET7_0_OR_GREATER
-// netstandard2.1 consumers reference System.UInt128 from this assembly. This forward lets them run on runtimes that have the real type.
+// netstandard consumers reference System.UInt128 from this assembly. This forward lets them run on runtimes that have the real type.
 // The analyzer treats a forwarded type as declared API and would demand every member of System.UInt128 in the baseline.
 #pragma warning disable RS0016, RS0017, RS0026
 [assembly: System.Runtime.CompilerServices.TypeForwardedTo(typeof(System.UInt128))]
@@ -39,7 +39,16 @@ public readonly struct UInt128 : IEquatable<UInt128>
 
     /// <summary>Returns the hash code for this value.</summary>
     /// <returns>The hash code.</returns>
-    public override int GetHashCode() => HashCode.Combine(_lower, _upper);
+    public override int GetHashCode()
+    {
+        // HashCode is unavailable on netstandard2.0. A non-linear mix (splitmix64 finalizer) of the upper word
+        // avoids the structured collisions a linear combination has, such as swapped halves summing to zero.
+        ulong z = _upper;
+        z = unchecked((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL);
+        z = unchecked((z ^ (z >> 27)) * 0x94D049BB133111EBUL);
+        z ^= z >> 31;
+        return (z ^ _lower).GetHashCode();
+    }
 
     /// <summary>Determines whether two values are equal.</summary>
     /// <param name="left">The first value to compare.</param>
