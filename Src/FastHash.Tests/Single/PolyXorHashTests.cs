@@ -1,5 +1,5 @@
 // Ports upstream tests from orlp/polyxor 0.1.0 (3123eb6), with streaming coverage.
-// Copyright (c) 2026 Orson Peters. Zlib license: FastHash/PolyXorHash/LICENSE.txt.
+// Copyright (c) 2026 Orson Peters. Zlib license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Buffers.Binary;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;

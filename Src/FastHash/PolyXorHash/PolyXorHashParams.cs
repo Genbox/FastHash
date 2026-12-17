@@ -1,5 +1,5 @@
 // C# port of orlp/polyxor 0.1.0 (3123eb6). Copyright (c) 2026 Orson Peters.
-// Distributed under the zlib license; see LICENSE.txt in this directory.
+// Distributed under the zlib license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Security.Cryptography;
 #if NET8_0_OR_GREATER
 using System.Runtime.CompilerServices;

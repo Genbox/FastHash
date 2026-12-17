@@ -1,5 +1,5 @@
 // Test-only C# translation of orlp/polyxor's portable reference.rs (3123eb6).
-// Copyright (c) 2026 Orson Peters. Zlib license: FastHash/PolyXorHash/LICENSE.txt.
+// Copyright (c) 2026 Orson Peters. Zlib license; see THIRD-PARTY-NOTICES.txt at the repository root.
 using System.Buffers.Binary;
 using System.Numerics;
 using System.Runtime.Intrinsics;

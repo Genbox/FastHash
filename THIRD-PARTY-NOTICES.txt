@@ -324,7 +324,7 @@ the following restrictions:
 PolyXOR
 ================================================================================
 Source:  https://github.com/orlp/polyxor
-Files:   Src/FastHash/PolyXorHash
+Files:   Src/FastHash/PolyXorHash, Src/FastHash.Tests/Single/PolyXorReference.cs
 License: Zlib
 
 Copyright (c) 2026 Orson Peters
